@@ -14,9 +14,8 @@ begin
 end; $$;
 revoke all on function public.issue_member_qr() from public,anon;
 grant execute on function public.issue_member_qr() to authenticated;
-create or replace function public.verify_member_qr(p_token text)
-returns table(full_name text,role text,class_name text) language plpgsql security definer
-set search_path=public,private,extensions,pg_temp as $$
+create or replace function public.verify_member_qr(p_token text) returns table(full_name text,role text,class_name text)
+language plpgsql security definer set search_path=public,private,extensions,pg_temp as $$
 declare token_name text; declare token_window bigint; declare token_signature text; declare current_window bigint;
 declare secret_value bytea; declare candidate public.profiles%rowtype; declare expected_signature text;
 begin
