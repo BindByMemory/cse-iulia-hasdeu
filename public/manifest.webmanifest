@@ -3,8 +3,12 @@
   "short_name":"CȘE",
   "lang":"ro",
   "start_url":"/",
+  "scope":"/",
   "display":"standalone",
   "background_color":"#f5f0e8",
   "theme_color":"#761b35",
-  "description":"Platforma Consiliului Școlar al Elevilor."
+  "description":"Platforma Consiliului Școlar al Elevilor.",
+  "icons":[
+    {"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
 }
