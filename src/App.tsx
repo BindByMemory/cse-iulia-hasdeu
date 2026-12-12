@@ -28,7 +28,8 @@ export default function App(){
  const [qrToken,setQrToken]=useState(""),[qrLoading,setQrLoading]=useState(false),[verifyToken,setVerifyToken]=useState(""),[qrResult,setQrResult]=useState<any>(null);
  const [feedbackCategory,setFeedbackCategory]=useState("Sugestie"),[feedbackTitle,setFeedbackTitle]=useState(""),[feedbackBody,setFeedbackBody]=useState("");
  const [alertCategory,setAlertCategory]=useState("Siguranță și comportament"),[alertBody,setAlertBody]=useState(""),[alertContext,setAlertContext]=useState(""),[alertUrgency,setAlertUrgency]=useState("obișnuit"),[alertContact,setAlertContact]=useState(false);
- const isBex=profile?.role==="bex";\n const captureQr=useCallback((value:string)=>setVerifyToken(value),[]);
+ const isBex=profile?.role==="bex";
+ const captureQr=useCallback((value:string)=>setVerifyToken(value),[]);
 
  useEffect(()=>{supabase.auth.getSession().then(({data})=>setSession(data.session));const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,s)=>setSession(s));return()=>subscription.unsubscribe();},[]);
  useEffect(()=>{let active=true;(async()=>{if(!session){setProfile(null);setLoading(false);return;}setLoading(true);const {data,error}=await supabase.from("profiles").select("id,full_name,class_id,role,active").eq("id",session.user.id).maybeSingle();if(!active)return;if(error){setError(error.message);}else if(!data||!data.active){await supabase.auth.signOut();setError("Contul nu este activ sau nu are un profil CȘE asociat.");}else{setProfile(data as Profile);setError("");}setLoading(false);})();return()=>{active=false};},[session]);
