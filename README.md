@@ -10,7 +10,7 @@ npm run dev
 Proiectul folosește URL-ul Supabase și cheia publishable publică în src/lib/supabase.ts. Pentru alte medii, setează VITE_SUPABASE_URL și VITE_SUPABASE_PUBLISHABLE_KEY. Cheia publishable este destinată clientului; nu folosi niciodată o cheie secretă/service-role în browser.
 
 ## Primul cont BEx (un pas manual în Dashboard)
-Nu există înregistrare publică și nu există încă utilizatori în proiect. În Supabase Dashboard:
+Interfața nu oferă înregistrare publică. Pentru blocarea completă a înscrierilor directe prin API, dezactivează și opțiunea de sign-ups în setările Authentication ale proiectului. Nu există încă utilizatori în proiect. În Supabase Dashboard:
 1. Authentication → Users → Add user.
 2. Creează utilizatorul cu e-mail și parolă și bifează confirmarea e-mailului.
 3. Copiază UUID-ul utilizatorului.
