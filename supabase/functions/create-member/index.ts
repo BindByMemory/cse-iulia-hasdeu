@@ -31,7 +31,7 @@ Deno.serve(async (req: Request) => {
     const role=body.role;
     const class_id=String(body.class_id||"");
     const department=String(body.department||"").trim();
-    if(!/^\S+@\S+\.\S+$/.test(email)||password.length<10||full_name.length<3||!["representative","delegate"].includes(role)||!class_id)
+    if(!/^\S+@\S+\.\S+$/.test(email)||password.length<10||full_name.length<3||!["representative","delegate","department_director"].includes(role)||(role==="department_director"?!department:!class_id))
       return json({error:"Verifică numele, e-mailul, parola (minimum 10 caractere), rolul și clasa."},400);
     if(role!=="department_director"){const classResult=await admin.from("classes").select("id").eq("id",class_id).maybeSingle();if(classResult.error||!classResult.data)return json({error:"Clasa selectată nu există."},400);}
     const created=await admin.auth.admin.createUser({email,password,email_confirm:true});
