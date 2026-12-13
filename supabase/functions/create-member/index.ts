@@ -24,25 +24,40 @@ Deno.serve(async (req: Request) => {
     const actorResult=await admin.from("profiles").select("id,role,active").eq("id",result.data.user.id).maybeSingle();
     const actor=actorResult.data;
     if(actorResult.error||!actor||actor.role!=="bex"||!actor.active) return json({error:"Doar membrii activi ai Biroului executiv pot crea conturi."},403);
+
     const body=await req.json();
     const email=String(body.email||"").trim().toLowerCase();
-    const password=String(body.password||"");
     const full_name=String(body.full_name||"").trim();
     const role=body.role;
     const class_id=String(body.class_id||"");
     const department=String(body.department||"").trim();
-    if(!/^\S+@\S+\.\S+$/.test(email)||password.length<10||full_name.length<3||!["representative","delegate","department_director"].includes(role)||(role==="department_director"?!department:!class_id))
-      return json({error:"Verifică numele, e-mailul, parola (minimum 10 caractere), rolul și clasa."},400);
-    if(role!=="department_director"){const classResult=await admin.from("classes").select("id").eq("id",class_id).maybeSingle();if(classResult.error||!classResult.data)return json({error:"Clasa selectată nu există."},400);}
-    const created=await admin.auth.admin.createUser({email,password,email_confirm:true});
-    if(created.error||!created.data.user) return json({error:created.error?.message||"Contul nu a putut fi creat."},400);
-    const profileResult=await admin.from("profiles").insert({id:created.data.user.id,full_name,class_id:role==="department_director"?null:class_id,role,department:role==="department_director"?department:null,active:true});
+    if(!/^\S+@\S+\.\S+$/.test(email)||full_name.length<3||!["representative","delegate","department_director"].includes(role)||(role==="department_director"?!department:!class_id))
+      return json({error:"Verifică numele, e-mailul, rolul și clasa sau departamentul."},400);
+    if(role!=="department_director"){
+      const classResult=await admin.from("classes").select("id").eq("id",class_id).maybeSingle();
+      if(classResult.error||!classResult.data)return json({error:"Clasa selectată nu există."},400);
+    }
+
+    // Supabase sends a one-time invitation link. No temporary password is exposed or emailed.
+    const invited=await admin.auth.admin.inviteUserByEmail(email,{
+      data:{full_name,role},
+    });
+    if(invited.error||!invited.data.user) return json({error:invited.error?.message||"Invitația nu a putut fi trimisă."},400);
+
+    const profileResult=await admin.from("profiles").insert({
+      id:invited.data.user.id,
+      full_name,
+      class_id:role==="department_director"?null:class_id,
+      role,
+      department:role==="department_director"?department:null,
+      active:true
+    });
     if(profileResult.error){
-      await admin.auth.admin.deleteUser(created.data.user.id);
+      await admin.auth.admin.deleteUser(invited.data.user.id);
       const message=profileResult.error.message;
       return json({error:message.includes("profiles_one_active_representative")?"Clasa are deja un reprezentant activ.":message.includes("maximum")?"Clasa are deja trei delegați activi.":"Profilul nu a putut fi creat: "+message},400);
     }
-    return json({ok:true,user_id:created.data.user.id});
+    return json({ok:true,user_id:invited.data.user.id,invitation_sent:true});
   } catch (e) {
     return json({error:e instanceof Error?e.message:"Eroare internă."},500);
   }
