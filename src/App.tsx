@@ -66,7 +66,7 @@ export default function App(){
     setSequenceBusy(false);
   });
   return()=>{cancelled=true;};
- },[isBex,page,qrSequence,sequenceBusy]);
+ },[isBex,page,qrSequence]);
  async function signOut(){await supabase.auth.signOut();setProfile(null);setSession(null);setPage("Acasă");}
  async function saveMeeting(e:FormEvent){e.preventDefault();const start=new Date(date+"T"+time);const {error}=await supabase.from("meetings").insert({title,starts_at:start.toISOString(),location:place,meeting_type:meetingType,agenda:agenda.split("\n").map(x=>x.trim()).filter(Boolean),created_by:profile!.id});if(error){setError(error.message);return;}setMeetingOpen(false);setTitle("");setDate("");setPlace("");setAgenda("");await loadData();setNotice("Ședința a fost publicată.");}
  async function saveAnnouncement(e:FormEvent){e.preventDefault();const {error}=await supabase.from("announcements").insert({title,category,body,created_by:profile!.id});if(error){setError(error.message);return;}setAnnouncementOpen(false);setTitle("");setBody("");await loadData();setNotice("Anunțul a fost publicat.");}
