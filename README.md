@@ -42,7 +42,7 @@ Interfața nu oferă înregistrare publică. Pentru blocarea completă a înscri
 - verificarea autentificării, QR-ului și PDF-urilor cu primul cont BEx real;
 - **configurarea SMTP înainte de trimiterea invitațiilor reale:** Supabase Dashboard → Authentication → SMTP Settings; setează un furnizor SMTP propriu și verifică domeniul expeditorului;
 - **configurarea URL-ului de redirecționare:** Supabase Dashboard → Authentication → URL Configuration; setează Site URL la adresa publicată a aplicației și adaugă aceeași adresă în Redirect URLs. Linkul din invitație revine în aplicație, unde membrul își setează parola;
-- verificarea template-ului de invitație din Authentication → Email Templates → Invite; acesta trebuie să folosească `{{ .ConfirmationURL }}` pentru linkul unic de invitație;
+- în Authentication → Email Templates → Invite, copiază conținutul din `supabase/templates/invite.html`; template-ul folosește `{{ .ConfirmationURL }}` pentru linkul unic de invitație și este redactat în română;
 - pentru adeverințele observatorilor este necesar un flux separat;
 - validarea operatorului de date, informării GDPR, responsabilului și termenelor de retenție de către școală.
 
