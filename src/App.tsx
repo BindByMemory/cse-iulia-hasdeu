@@ -33,7 +33,7 @@ export default function App(){
  const isBex=profile?.role==="bex";
  const captureQr=useCallback((value:string)=>{
   const parts=value.split("|");
-  if(parts.length!==4||parts[0]!=="CSE2"||!/^\\d+$/.test(parts[2]))return;
+  if(parts.length!==4||parts[0]!=="CSE2"||!/^\d+$/.test(parts[2]))return;
   const windowNo=Number(parts[2]);
   setQrSequence(previous=>{
     if(previous.length===0)return [value];
