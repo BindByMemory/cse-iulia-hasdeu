@@ -27,6 +27,7 @@ Interfața nu oferă înregistrare publică. Pentru blocarea completă a înscri
 
 ## Funcționalități conectate
 - autentificare e-mail/parolă și resetare parolă;
+- invitații e-mail pentru conturile noi: BEx creează profilul, iar membrul își setează singur parola printr-un link de invitație; parola nu este transmisă prin e-mail;
 - listă de clase și membri;
 - ședințe, desemnări și confirmări de participare;
 - anunțuri cu fixare rezervată BEx;
@@ -37,9 +38,11 @@ Interfața nu oferă înregistrare publică. Pentru blocarea completă a înscri
 - RLS și limite de un reprezentant / maximum trei delegați activi per clasă.
 
 ## Pași de lansare încă necesari
-- funcția Edge `create-member` este în repository la `supabase/functions/create-member/index.ts`, dar nu a putut fi publicată automat din conexiunea curentă; trebuie deployată în Supabase pentru ca BEx să poată crea conturi din aplicație;
+- funcția Edge `create-member` este deployată și activă în Supabase; verifică periodic ca versiunea din Dashboard să corespundă repository-ului;
 - verificarea autentificării, QR-ului și PDF-urilor cu primul cont BEx real;
-- configurarea SMTP pentru e-mailuri și resetarea parolei;
+- **configurarea SMTP înainte de trimiterea invitațiilor reale:** Supabase Dashboard → Authentication → SMTP Settings; setează un furnizor SMTP propriu și verifică domeniul expeditorului;
+- **configurarea URL-ului de redirecționare:** Supabase Dashboard → Authentication → URL Configuration; setează Site URL la adresa publicată a aplicației și adaugă aceeași adresă în Redirect URLs. Linkul din invitație revine în aplicație, unde membrul își setează parola;
+- verificarea template-ului de invitație din Authentication → Email Templates → Invite; acesta trebuie să folosească `{{ .ConfirmationURL }}` pentru linkul unic de invitație;
 - pentru adeverințele observatorilor este necesar un flux separat;
 - validarea operatorului de date, informării GDPR, responsabilului și termenelor de retenție de către școală.
 
