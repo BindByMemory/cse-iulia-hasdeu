@@ -1,4 +1,4 @@
-# CȘE – Colegiul Național „Iulia Hașdeu”
+# CȘE – Colegiul Național „Iulia Hasdeu”
 
 Aplicație React + Vite conectată la Supabase.
 
