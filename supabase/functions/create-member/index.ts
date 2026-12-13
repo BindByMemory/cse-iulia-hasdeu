@@ -30,13 +30,13 @@ Deno.serve(async (req: Request) => {
     const full_name=String(body.full_name||"").trim();
     const role=body.role;
     const class_id=String(body.class_id||"");
+    const department=String(body.department||"").trim();
     if(!/^\S+@\S+\.\S+$/.test(email)||password.length<10||full_name.length<3||!["representative","delegate"].includes(role)||!class_id)
       return json({error:"Verifică numele, e-mailul, parola (minimum 10 caractere), rolul și clasa."},400);
-    const classResult=await admin.from("classes").select("id").eq("id",class_id).maybeSingle();
-    if(classResult.error||!classResult.data) return json({error:"Clasa selectată nu există."},400);
+    if(role!=="department_director"){const classResult=await admin.from("classes").select("id").eq("id",class_id).maybeSingle();if(classResult.error||!classResult.data)return json({error:"Clasa selectată nu există."},400);}
     const created=await admin.auth.admin.createUser({email,password,email_confirm:true});
     if(created.error||!created.data.user) return json({error:created.error?.message||"Contul nu a putut fi creat."},400);
-    const profileResult=await admin.from("profiles").insert({id:created.data.user.id,full_name,class_id,role,active:true});
+    const profileResult=await admin.from("profiles").insert({id:created.data.user.id,full_name,class_id:role==="department_director"?null:class_id,role,department:role==="department_director"?department:null,active:true});
     if(profileResult.error){
       await admin.auth.admin.deleteUser(created.data.user.id);
       const message=profileResult.error.message;
