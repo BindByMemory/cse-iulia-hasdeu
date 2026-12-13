@@ -56,17 +56,14 @@ export default function App(){
  useEffect(()=>{if(!isBex||page!=="Verifică"||qrSequence.length!==6||sequenceBusy)return;
   const windows=qrSequence.map(token=>Number(token.split("|")[2]));
   if(windows.some((value,index)=>index>0&&value!==windows[index-1]+1)){setQrSequence([]);return;}
-  let cancelled=false;
   setSequenceBusy(true);
   setQrResult(null);
   void supabase.rpc("verify_member_qr_sequence",{p_tokens:qrSequence}).then(({data,error})=>{
-    if(cancelled)return;
     if(error){setError("Secvență invalidă sau expirată. Ține codul în cadru și încearcă din nou.");}
     else{setQrResult(data?.[0]||null);setError("");}
     setQrSequence([]);
     setSequenceBusy(false);
   });
-  return()=>{cancelled=true;};
  },[isBex,page,qrSequence]);
  async function signOut(){await supabase.auth.signOut();setProfile(null);setSession(null);setPage("Acasă");}
  async function saveMeeting(e:FormEvent){e.preventDefault();const start=new Date(date+"T"+time);const {error}=await supabase.from("meetings").insert({title,starts_at:start.toISOString(),location:place,meeting_type:meetingType,agenda:agenda.split("\n").map(x=>x.trim()).filter(Boolean),created_by:profile!.id});if(error){setError(error.message);return;}setMeetingOpen(false);setTitle("");setDate("");setPlace("");setAgenda("");await loadData();setNotice("Ședința a fost publicată.");}
