@@ -330,3 +330,5 @@ input:focus,textarea:focus,select:focus{border-color:#b87b8c;box-shadow:0 0 0 3p
 
 .member-tools{display:grid;gap:10px;margin-bottom:14px}.member-filters{display:grid;grid-template-columns:1fr 1fr;gap:9px}.member-filters select{min-width:0}.member-summary{font-size:11px;color:var(--muted);padding:0 2px}.member-summary b{color:var(--wine);font-size:14px}.member-summary span{margin-left:4px}.member-inactive{opacity:.62}.member-inactive .avatar{filter:grayscale(1)}
 @media(max-width:420px){.member-filters{grid-template-columns:1fr}}
+
+.brand-logo{display:block;width:44px;height:44px;object-fit:contain;flex:0 0 44px;border-radius:50%;}
