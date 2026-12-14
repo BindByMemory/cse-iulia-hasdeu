@@ -133,6 +133,6 @@ export default function App(){
  </div>;
 }
 function CameraScanner({onScan}:{onScan:(value:string)=>void}){useEffect(()=>{const scanner=new Html5QrcodeScanner("cse-qr-reader",{fps:10,qrbox:{width:220,height:220},rememberLastUsedCamera:true},false);scanner.render((decoded)=>onScan(decoded),()=>{});return()=>{void (async()=>{try{await scanner.clear();}catch{/* scanner may already be stopped */}})();};},[onScan]);return <div id="cse-qr-reader" className="camera-reader"/>;}
-function Logo(){return <div className="brand-mark"><span className="butterfly">❧</span><span className="brand-letters">CȘE</span></div>}
+function Logo(){return <img className="brand-logo" src="/logo.png" alt="Consiliul Școlar al Elevilor – Colegiul Național Iulia Hasdeu"/>}
 function PageTitle({eyebrow,title,action}:{eyebrow:string;title:string;action?:ReactNode}){return <div className="page-title"><div><p className="eyebrow">{eyebrow}</p><h1>{title}</h1></div>{action}</div>}
 function Modal({title,close,children}:{title:string;close:()=>void;children:ReactNode}){return <div className="modal-backdrop" onClick={close}><div className="modal" onClick={e=>e.stopPropagation()}><div className="modal-head"><h2>{title}</h2><button className="icon-btn" onClick={close}><X/></button></div>{children}</div></div>}
