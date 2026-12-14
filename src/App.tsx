@@ -65,17 +65,19 @@ export default function App(){
   setSequenceBusy(true);
   setQrResult(null);
   setQrError("");
-  void supabase.rpc("verify_member_qr_sequence",{p_tokens:qrSequence}).then(({data,error})=>{
-    if(error){setQrError("Nu am putut confirma legitimația. Secvența poate fi expirată sau invalidă.");}
-    else if(data?.[0]){setQrResult(data[0]);}
-    else{setQrError("Codurile au fost citite, dar serverul nu a returnat o identitate. Încearcă din nou.");}
-    setQrSequence([]);
-    setSequenceBusy(false);
-  }).catch(()=>{
-    setQrError("A apărut o eroare la verificarea legitimației. Încearcă din nou.");
-    setQrSequence([]);
-    setSequenceBusy(false);
-  });
+  void (async()=>{
+    try{
+      const {data,error}=await supabase.rpc("verify_member_qr_sequence",{p_tokens:qrSequence});
+      if(error){setQrError("Nu am putut confirma legitimația. Secvența poate fi expirată sau invalidă.");}
+      else if(data?.[0]){setQrResult(data[0]);}
+      else{setQrError("Codurile au fost citite, dar serverul nu a returnat o identitate. Încearcă din nou.");}
+    }catch{
+      setQrError("A apărut o eroare la verificarea legitimației. Încearcă din nou.");
+    }finally{
+      setQrSequence([]);
+      setSequenceBusy(false);
+    }
+  })();
  },[isBex,page,qrSequence]);
  async function signOut(){await supabase.auth.signOut();setProfile(null);setSession(null);setPage("Acasă");}
  async function saveMeeting(e:FormEvent){e.preventDefault();const start=new Date(date+"T"+time);const payload={title,starts_at:start.toISOString(),location:place,meeting_type:meetingType,agenda:agenda.split("\n").map(x=>x.trim()).filter(Boolean)};let error:any=null;if(editingMeeting){const result=await supabase.from("meetings").update(payload).eq("id",editingMeeting.id);error=result.error;}else{const result=await supabase.from("meetings").insert({...payload,created_by:profile!.id});error=result.error;}if(error){setError(error.message);return;}setMeetingOpen(false);setEditingMeeting(null);setTitle("");setDate("");setPlace("");setAgenda("");await loadData();setNotice(editingMeeting?"Modificările ședinței au fost salvate.":"Ședința a fost publicată.");}
