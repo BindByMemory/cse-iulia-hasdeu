@@ -1,14 +1,15 @@
 {
-  "name":"CȘE Iulia Hasdeu",
-  "short_name":"CȘE",
-  "lang":"ro",
-  "start_url":"/",
-  "scope":"/",
-  "display":"standalone",
-  "background_color":"#f5f0e8",
-  "theme_color":"#761b35",
-  "description":"Platforma Consiliului Școlar al Elevilor.",
-  "icons":[
-    {"src":"/butterfly-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  "name": "Consiliul Școlar al Elevilor · Iulia Hașdeu",
+  "short_name": "CȘE Iulia",
+  "lang": "ro",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f0e8",
+  "theme_color": "#761b35",
+  "description": "Platforma Consiliului Școlar al Elevilor.",
+  "icons": [
+    {"src": "/butterfly-icon.svg?v=2", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "/butterfly-icon.svg?v=2", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
   ]
 }
