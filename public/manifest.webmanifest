@@ -9,6 +9,6 @@
   "theme_color":"#761b35",
   "description":"Platforma Consiliului Școlar al Elevilor.",
   "icons":[
-    {"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+    {"src":"/butterfly-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
   ]
 }
