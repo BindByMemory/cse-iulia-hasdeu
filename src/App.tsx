@@ -3,7 +3,6 @@ import type { FormEvent, ReactNode } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "./lib/supabase";
 import { QRCodeSVG } from "qrcode.react";
-import { Html5QrcodeScanner } from "html5-qrcode";
 import { Home, CalendarDays, Megaphone, Users, UserRound, Moon, Sun, Plus, Search, Pin, ChevronRight, LogOut, Send, ShieldAlert, MessageSquareHeart, FileCheck, LockKeyhole, Trash2, RefreshCw, CheckCircle2, AlertCircle, X, CalendarCheck, UserPlus } from "lucide-react";
 
 type Role = "bex" | "representative" | "delegate" | "department_director";
@@ -132,7 +131,28 @@ export default function App(){
  {classOpen&&<Modal title="Administrarea claselor" close={()=>setClassOpen(false)}><div className="class-manager"><div className="class-manager-intro"><span className="class-manager-icon"><Users size={20}/></span><div><b>Clasele anului școlar 2026–2027</b><p className="small muted">{sortedClasses.length} din 34 de clase înregistrate</p></div></div><form className="class-add-form" onSubmit={addClass}><label>Adaugă o clasă<input value={newClassName} onChange={e=>setNewClassName(e.target.value)} placeholder="Ex.: 9A, 10B, 11C" required/></label><button className="primary" disabled={busy||!newClassName.trim()}><Plus size={15}/> Adaugă</button></form><div className="class-groups">{classGroups.map(group=>{const items=sortedClasses.filter(item=>item.name.startsWith(group.prefix+" "));return <section className="class-group" key={group.prefix}><div className="class-group-head"><b>{group.label}</b><span>{items.length} clase</span></div><div className="class-chips">{items.map(item=><span className="class-chip" key={item.id}>{item.name.replace(group.prefix+" ","")}</span>)}</div></section>})}</div><p className="small muted">Clasele sunt afișate în ordine firească, pe ani de studiu și apoi alfabetic.</p></div></Modal>}{memberOpen&&<Modal title="Creează cont de membru" close={()=>setMemberOpen(false)}><form onSubmit={saveMember}><label>Nume complet<input required value={memberName} onChange={e=>setMemberName(e.target.value)}/></label><label>E-mail<input type="email" required value={memberEmail} onChange={e=>setMemberEmail(e.target.value)}/></label><label>Rol<select value={memberRole} onChange={e=>setMemberRole(e.target.value as Role)}><option value="representative">Reprezentant</option><option value="delegate">Delegat</option><option value="department_director">Director de departament</option><option value="bex">Membru BEX</option></select></label>{memberRole==="bex"?<label>Funcție în BEX<input required value={memberPosition} onChange={e=>setMemberPosition(e.target.value)} placeholder="Ex. Președinte, Secretar executiv"/></label>:memberRole==="department_director"?<label>Departament<input required value={memberDepartment} onChange={e=>setMemberDepartment(e.target.value)} placeholder="Denumirea departamentului"/></label>:<label>Clasă<select required value={memberClass} onChange={e=>setMemberClass(e.target.value)}><option value="">Selectează clasa</option>{classGroups.map(group=>{const options=sortedClasses.filter(item=>item.name.startsWith(group.prefix+" "));return options.length?<optgroup key={group.prefix} label={group.label}>{options.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</optgroup>:null;})}</select></label>}<p className="small muted">{memberRole==="bex"?"Membrii BEX au acces la funcțiile administrative ale aplicației.":memberRole==="department_director"?"Directorii de departament pot publica anunțuri, fără acces la administrare sau programarea ședințelor.":"Maximum un reprezentant și trei delegați activi per clasă."}</p><div className="notice"><LockKeyhole/> Persoana va primi un e-mail de invitație și își va configura singură parola printr-un link securizat.</div><button className="primary full" disabled={busy}>{busy?"Se creează contul…":"Creează contul și trimite invitația"}</button></form></Modal>}
  </div>;
 }
-function CameraScanner({onScan}:{onScan:(value:string)=>void}){useEffect(()=>{const scanner=new Html5QrcodeScanner("cse-qr-reader",{fps:10,qrbox:{width:220,height:220},rememberLastUsedCamera:true},false);scanner.render((decoded)=>onScan(decoded),()=>{});return()=>{void (async()=>{try{await scanner.clear();}catch{/* scanner may already be stopped */}})();};},[onScan]);return <div id="cse-qr-reader" className="camera-reader"/>;}
+function CameraScanner({onScan}:{onScan:(value:string)=>void}){
+ useEffect(()=>{
+  let cancelled=false;
+  let scanner:{clear:()=>Promise<void>}|null=null;
+  void (async()=>{
+   try{
+    const {Html5QrcodeScanner}=await import("html5-qrcode");
+    if(cancelled)return;
+    const instance=new Html5QrcodeScanner("cse-qr-reader",{fps:10,qrbox:{width:220,height:220},rememberLastUsedCamera:true},false);
+    scanner=instance;
+    instance.render((decoded)=>onScan(decoded),()=>{});
+   }catch(error){
+    console.error("Nu am putut porni scannerul QR.",error);
+   }
+  })();
+  return ()=>{
+   cancelled=true;
+   if(scanner)void scanner.clear().catch(()=>{});
+  };
+ },[onScan]);
+ return <div id="cse-qr-reader" className="camera-reader"/>;
+}
 function Logo(){return <img className="brand-logo" src="/butterfly.svg" alt="Consiliul Școlar al Elevilor – Colegiul Național Iulia Hasdeu"/>}
 function PageTitle({eyebrow,title,action}:{eyebrow:string;title:string;action?:ReactNode}){return <div className="page-title"><div><p className="eyebrow">{eyebrow}</p><h1>{title}</h1></div>{action}</div>}
 function Modal({title,close,children}:{title:string;close:()=>void;children:ReactNode}){return <div className="modal-backdrop" onClick={close}><div className="modal" onClick={e=>e.stopPropagation()}><div className="modal-head"><h2>{title}</h2><button className="icon-btn" onClick={close}><X/></button></div>{children}</div></div>}
