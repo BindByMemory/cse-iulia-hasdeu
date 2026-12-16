@@ -1,8 +1,11 @@
 /* CȘE butterfly identity + polished motion layer */
 .app{position:relative;isolation:isolate}
-.app::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.055;background-image:url("/butterfly.svg");background-repeat:repeat;background-size:184px 184px;background-position:18px 22px}
-.app>*{position:relative;z-index:1}
+.app::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.055;background-image:url("/butterfly.svg");background-repeat:repeat;background-size:184px 184px;background-position:18px 22px}
 .dark.app::before{opacity:.075;filter:brightness(1.7)}
+/* Keep screen-fixed controls anchored to the viewport, above the wallpaper. */
+.app .topbar{position:sticky;z-index:5}
+.app .bottom-nav{position:fixed;z-index:6}
+.app .modal-backdrop{position:fixed;z-index:20}
 .brand-logo{width:44px;height:44px;object-fit:contain;flex:0 0 44px;border-radius:0;filter:drop-shadow(0 2px 3px #541a2d18)}
 .login-card .brand-logo{width:82px;height:82px;flex-basis:82px;margin:0 auto 16px}
 .main{animation:pageArrive .48s cubic-bezier(.2,.7,.2,1) both}
