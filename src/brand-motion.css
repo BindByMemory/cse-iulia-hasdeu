@@ -1,0 +1,28 @@
+/* CȘE butterfly identity + polished motion layer */
+.app{position:relative;isolation:isolate}
+.app::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.055;background-image:url("/butterfly.svg");background-repeat:repeat;background-size:184px 184px;background-position:18px 22px}
+.app>*{position:relative;z-index:1}
+.dark.app::before{opacity:.075;filter:brightness(1.7)}
+.brand-logo{width:44px;height:44px;object-fit:contain;flex:0 0 44px;border-radius:0;filter:drop-shadow(0 2px 3px #541a2d18)}
+.login-card .brand-logo{width:82px;height:82px;flex-basis:82px;margin:0 auto 16px}
+.main{animation:pageArrive .48s cubic-bezier(.2,.7,.2,1) both}
+.main>.section-head,.main>.page-title,.main>.stats,.main>.hero,.main>.meeting-feature,.main>.announcement-card,.main>.list-card,.main>.panel,.main>.form-card,.main>.member-list,.main>.qr-card,.main>.profile-card,.main>.scanner-box,.main>.article-page,.main>.doc-group{animation:softRise .55s cubic-bezier(.2,.7,.2,1) both}
+.main>.section-head{animation-delay:.04s}.main>.stats{animation-delay:.07s}.main>.hero{animation-delay:.02s}
+button,.icon-btn,.primary,.outline,.danger-btn,.bottom-nav button,.more-links button{transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s ease,background-color .22s ease,border-color .22s ease,color .22s ease}
+button:hover,.icon-btn:hover,.primary:hover,.outline:hover,.danger-btn:hover{transform:translateY(-2px)}
+button:active,.icon-btn:active,.primary:active,.outline:active,.danger-btn:active{transform:scale(.97)}
+.announcement-card,.meeting-feature,.list-card,.panel,.form-card,.qr-card,.doc-group,.member-row,.article-page{transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease,border-color .28s ease}
+.announcement-card:hover,.list-card:hover,.panel:hover,.doc-group:hover{transform:translateY(-3px);box-shadow:0 12px 30px #40232b12;border-color:#d6b8b2}
+.member-row:hover{background:var(--soft)}
+.bottom-nav button.selected{color:var(--wine);transform:translateY(-2px)}
+.bottom-nav button.selected:before{background:var(--wine);border-radius:8px;transition:background .25s ease}
+input,textarea,select{transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
+input:focus,textarea:focus,select:focus{border-color:#b77c8b;box-shadow:0 0 0 3px #b77c8b18}
+.modal-backdrop{animation:fadeIn .2s ease both}
+.modal{animation:modalPop .28s cubic-bezier(.2,.8,.2,1) both}
+.live-dot{animation:livePulse 1.15s ease-in-out infinite alternate}
+@keyframes pageArrive{from{opacity:0}to{opacity:1}}
+@keyframes softRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes modalPop{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
