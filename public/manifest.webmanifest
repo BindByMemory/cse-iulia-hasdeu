@@ -5,11 +5,11 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f5f0e8",
+  "background_color": "#f7f4ef",
   "theme_color": "#761b35",
   "description": "Platforma Consiliului Școlar al Elevilor.",
   "icons": [
-    {"src": "/butterfly-icon.svg?v=2", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
-    {"src": "/butterfly-icon.svg?v=2", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
+    {"src": "/butterfly-icon.svg?v=3", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "/butterfly-icon.svg?v=3", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
   ]
 }
