@@ -17,13 +17,13 @@ Interfața nu oferă înregistrare publică. Pentru blocarea completă a înscri
 4. În SQL Editor rulează, înlocuind UUID-ul și numele:
    insert into public.profiles (id, full_name, class_id, role, active)
    values ('UUID-UL-UTILIZATORULUI', 'Numele administratorului', null, 'bex', true);
-5. Autentifică-te în aplicație. BEx poate adăuga clase și crea conturi pentru reprezentanți, delegați și directori de departament.
+5. Autentifică-te în aplicație. BEx poate adăuga clase și crea conturi pentru reprezentanți, delegați, directori de departament și mandatați CMEB.
 
 ## Roluri și permisiuni
 - **Biroul executiv (BEx):** administrare, creare conturi, gestionare membri și clase, programarea ședințelor, publicarea și fixarea anunțurilor, certificate și gestionarea formularelor.
 - **Reprezentant:** acces la informațiile consiliului, confirmarea participării și desemnarea unui delegat existent din propria clasă pentru o ședință.
 - **Delegat:** acces la informațiile consiliului și confirmarea participării.
-- **Director de departament:** poate publica anunțuri CȘE și vedea informațiile consiliului; nu poate programa ședințe, crea conturi, administra membri/clase, fixa, modifica sau șterge anunțuri. Profilul păstrează denumirea departamentului.
+- **Director de departament:** poate publica anunțuri CȘE și vedea informațiile consiliului; nu poate programa ședințe, crea conturi, administra membri/clase, fixa, modifica sau șterge anunțuri. Profilul păstrează denumirea departamentului.\n- **Mandatat CMEB:** observator permanent, adăugat manual de BEx; poate consulta ședințele, agenda, anunțurile și comunicările CȘE, are legitimație QR individuală, dar nu poate confirma prezența la Adunarea Generală și nu desemnează delegați.
 
 ## Funcționalități conectate
 - autentificare e-mail/parolă și resetare parolă;
