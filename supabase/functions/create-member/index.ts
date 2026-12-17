@@ -33,7 +33,7 @@ Deno.serve(async (req: Request) => {
     const department=String(body.department||"").trim();
     if(!/^\S+@\S+\.\S+$/.test(email)||full_name.length<3||!["representative","delegate","department_director","cmeb_mandated"].includes(role)||(role==="department_director"?!department:role==="cmeb_mandated"?Boolean(class_id):!class_id))
       return json({error:"Verifică numele, e-mailul, rolul și clasa sau departamentul."},400);
-    if(role!=="department_director"){
+    if(role!=="department_director"&&role!=="cmeb_mandated"){
       const classResult=await admin.from("classes").select("id").eq("id",class_id).maybeSingle();
       if(classResult.error||!classResult.data)return json({error:"Clasa selectată nu există."},400);
     }
