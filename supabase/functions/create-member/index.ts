@@ -31,7 +31,7 @@ Deno.serve(async (req: Request) => {
     const role=body.role;
     const class_id=String(body.class_id||"");
     const department=String(body.department||"").trim();
-    if(!/^\S+@\S+\.\S+$/.test(email)||full_name.length<3||!["representative","delegate","department_director"].includes(role)||(role==="department_director"?!department:!class_id))
+    if(!/^\S+@\S+\.\S+$/.test(email)||full_name.length<3||!["representative","delegate","department_director","cmeb_mandated"].includes(role)||(role==="department_director"?!department:role==="cmeb_mandated"?Boolean(class_id):!class_id))
       return json({error:"Verifică numele, e-mailul, rolul și clasa sau departamentul."},400);
     if(role!=="department_director"){
       const classResult=await admin.from("classes").select("id").eq("id",class_id).maybeSingle();
@@ -47,7 +47,7 @@ Deno.serve(async (req: Request) => {
     const profileResult=await admin.from("profiles").insert({
       id:invited.data.user.id,
       full_name,
-      class_id:role==="department_director"?null:class_id,
+      class_id:role==="department_director"||role==="cmeb_mandated"?null:class_id,
       role,
       department:role==="department_director"?department:null,
       active:true
