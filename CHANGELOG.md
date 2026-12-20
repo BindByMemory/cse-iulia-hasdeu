@@ -11,3 +11,14 @@ All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 - Added safe-area spacing for fixed bottom navigation and increased touch targets on coarse-pointer devices.
 - Suppressed hover-only sticky states on touchscreens while retaining desktop hover treatments.
 - No database schema, authentication, member-role, QR, or RLS behavior was changed.
+
+## 2026-12-20 — BEx title and private member profiles
+
+- Changed the BEx role label from the generic executive/member wording to “BEx CȘE” in the profile badge and role labels.
+- Added a private member-profile table for biography, avatar URL, contact email, Instagram and LinkedIn links.
+- Added database-enforced row-level policies: owners can manage their own details; active BEx members and department directors can view only profiles whose corresponding visibility option is enabled. Both visibility options default to false.
+- Added profile editing, URL/email validation, and separate visibility controls in the Profile page.
+- The member directory displays private details only when Supabase RLS returns them to an authorized viewer.
+- Basic roster data, account roles, QR issuance/verification, attendance workflows and existing profile records were not modified.
+- Reversal: remove the private-profile UI and directory join, then drop the private profile table and its policies; restore the previous generic BEx label.
+- Build follow-up: aligned the member-directory relationship type with Supabase's array-shaped PostgREST relation response.
