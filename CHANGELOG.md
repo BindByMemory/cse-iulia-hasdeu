@@ -9,6 +9,34 @@ All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 - Kept the link out of the visual layout until keyboard focus reaches it; reduced-motion preferences are respected.
 - No role, authentication, attendance, QR, Supabase, private-profile, service-worker, or butterfly-asset behavior was changed.
 
+## 2026-12-20 — Restore original typography and homepage identity
+
+- Restored the original DM Sans body font and Playfair Display heading font, removing the Poppins + Nunito trial overrides.
+- Replaced the homepage supporting line with the requested school-wide student-representation description.
+- Restored the homepage student-reach metric as 1,059 students, based on the published 2025–2026 enrollment figure for CNIH.
+
+
+## 2026-12-20 — Member detail pages and AG participation history
+
+- Made each entry in the Council structure open a dedicated member profile with their profile photo, role, class/department, bio and contact links.
+- Added a manually maintained AG participation history per member. BEx can add and remove dated entries with optional notes; records are explicitly labelled manual and are not inferred from QR confirmations.
+- Added a database table with RLS: authenticated active members can read the records; only BEx can insert, update or delete them.
+- Cropped profile photos to a centered 1:1 square without shrinking the source image, fixed profile-name typography with responsive Poppins sizing, and added a remove-photo control.
+- Standardized user-facing role labels to “BEx”.
+
+## 2026-12-20 — Account menu, compact identity header and avatar uploads
+
+- Moved certificates, feedback, confidential alerts and the BEx QR verifier into a top-right account dropdown alongside sign-out.
+- Kept the five primary destinations in the bottom navigation and removed the extra strip beneath it.
+- Prevented long account names and role labels from wrapping awkwardly in the mobile header; added safe truncation and profile-name wrapping behavior.
+- Added direct PNG, JPG/JPEG and WebP profile-photo uploads to a dedicated public avatar bucket, limited to 5 MB; authenticated users can read avatars while each account can upload only into its own storage folder.
+
+## 2026-12-20 — Poppins + Nunito typography trial
+
+- Added Poppins for headings, key labels, navigation, and bold UI emphasis.
+- Added Nunito for body copy, form fields, and longer reading text.
+- Kept the existing wine/cream palette, layout, spacing, and butterfly artwork unchanged so the typography can be evaluated independently.
+
 ## 2026-12-20 — Public member profiles
 
 - Replaced the private-profile concept with member profiles visible to every authenticated CȘE Hub user.
