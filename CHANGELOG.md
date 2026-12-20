@@ -2,6 +2,13 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-20 — Account menu, compact identity header and avatar uploads
+
+- Moved certificates, feedback, confidential alerts and the BEx QR verifier into a top-right account dropdown alongside sign-out.
+- Kept the five primary destinations in the bottom navigation and removed the extra strip beneath it.
+- Prevented long account names and role labels from wrapping awkwardly in the mobile header; added safe truncation and profile-name wrapping behavior.
+- Added direct PNG, JPG/JPEG and WebP profile-photo uploads to a dedicated public avatar bucket, limited to 5 MB; authenticated users can read avatars while each account can upload only into its own storage folder.
+
 ## 2026-12-20 — Poppins + Nunito typography trial
 
 - Added Poppins for headings, key labels, navigation, and bold UI emphasis.
