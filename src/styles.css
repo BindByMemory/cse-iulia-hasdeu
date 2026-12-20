@@ -404,3 +404,27 @@ label,input,textarea,select{font-family:'Nunito',sans-serif}
 label{font-weight:800}
 input,textarea,select{font-weight:600}
 button{font-weight:700}
+
+
+/* Account dropdown and compact, single-line identity header */
+.topbar .brand{min-width:0;flex:1;overflow:hidden}
+.brand-copy{display:flex;flex-direction:column;min-width:0;max-width:min(54vw,420px);gap:3px}
+.brand-copy b,.brand-copy small{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-copy b{font-family:'Poppins',sans-serif;font-size:15px;font-weight:800;letter-spacing:-.035em}
+.brand-copy small{font-family:'Nunito',sans-serif;font-size:11px;font-weight:600;color:var(--muted)}
+.top-actions{flex:0 0 auto}
+.account-menu-wrap{position:relative}
+.account-menu-trigger.active{background:var(--wine-soft);color:var(--wine)}
+.account-menu{position:absolute;right:0;top:calc(100% + 12px);z-index:30;width:min(280px,calc(100vw - 28px));padding:9px;border:1px solid var(--line);border-radius:17px;background:var(--paper);box-shadow:0 18px 55px #25131d2b;animation:softRise .16s ease both}
+.account-menu-heading{display:flex;flex-direction:column;gap:3px;padding:12px 12px 14px;border-bottom:1px solid var(--line);margin-bottom:6px;min-width:0}
+.account-menu-heading b{font-family:'Poppins',sans-serif;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.account-menu-heading small{font-size:11px;color:var(--muted)}
+.account-menu>button{display:flex;align-items:center;gap:11px;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:700 12px 'Nunito',sans-serif;text-align:left}
+.account-menu>button:hover{background:var(--wine-soft);color:var(--wine)}
+.account-menu>button svg{width:17px;height:17px;flex:0 0 17px}
+.account-menu-divider{height:1px;background:var(--line);margin:6px 4px}
+.account-menu>button.signout-item{color:var(--wine)}
+.menu-dismiss{position:fixed;inset:0;z-index:20;border:0;background:transparent;cursor:default}
+.profile-card h2{max-width:100%;overflow-wrap:anywhere;line-height:1.15}
+@media(max-width:440px){.brand-copy{max-width:calc(100vw - 180px)}.brand-copy b{font-size:13px}.brand-copy small{font-size:9px}.top-actions{gap:6px}.account-menu{top:calc(100% + 9px)}}
+.dark .account-menu{box-shadow:0 18px 55px #0007}
