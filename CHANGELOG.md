@@ -2,6 +2,12 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-20 — Poppins + Nunito typography trial
+
+- Added Poppins for headings, key labels, navigation, and bold UI emphasis.
+- Added Nunito for body copy, form fields, and longer reading text.
+- Kept the existing wine/cream palette, layout, spacing, and butterfly artwork unchanged so the typography can be evaluated independently.
+
 ## 2026-12-20 — Public member profiles
 
 - Replaced the private-profile concept with member profiles visible to every authenticated CȘE Hub user.
