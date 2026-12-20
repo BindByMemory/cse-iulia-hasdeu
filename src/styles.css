@@ -428,3 +428,42 @@ button{font-weight:700}
 .profile-card h2{max-width:100%;overflow-wrap:anywhere;line-height:1.15}
 @media(max-width:440px){.brand-copy{max-width:calc(100vw - 180px)}.brand-copy b{font-size:13px}.brand-copy small{font-size:9px}.top-actions{gap:6px}.account-menu{top:calc(100% + 9px)}}
 .dark .account-menu{box-shadow:0 18px 55px #0007}
+
+
+/* Square, center-cropped avatars and profile typography */
+.avatar{aspect-ratio:1/1;overflow:hidden;flex:0 0 auto}
+.avatar-photo{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;object-position:center center;border-radius:inherit;display:block}
+.avatar.big{width:104px;height:104px}
+.profile-card{min-width:0;padding:24px 18px}
+.profile-card h2{font-family:'Poppins',sans-serif;font-size:clamp(20px,5.4vw,27px);font-weight:800;line-height:1.16;letter-spacing:-.045em;max-width:min(100%,520px);margin:14px auto 8px;white-space:normal;overflow-wrap:normal;word-break:normal;text-wrap:balance}
+.profile-card p{max-width:100%;font-size:clamp(11px,3vw,13px);line-height:1.55;overflow-wrap:anywhere}
+.profile-card .tag{font-family:'Poppins',sans-serif;font-weight:700}
+.avatar-remove{align-self:flex-start;margin-top:5px;color:var(--wine);font-weight:800}
+.member-row-open{cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.member-row-open:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.member-row-open:hover{background:var(--soft);border-color:#d8b8bf}
+.member-detail-head{display:flex;align-items:center;gap:17px;padding:20px;margin:8px 0 16px;border:1px solid var(--line);border-radius:20px;background:var(--paper);box-shadow:var(--shadow);min-width:0}
+.member-detail-avatar{width:100px;height:100px}
+.member-detail-head h1{font-family:'Poppins',sans-serif;font-size:clamp(22px,6vw,32px);font-weight:800;line-height:1.12;letter-spacing:-.045em;margin:4px 0 7px;overflow-wrap:anywhere}
+.member-detail-head p:not(.eyebrow){font-size:12px;line-height:1.5;color:var(--muted);margin:0 0 9px}
+.member-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.member-detail-stat{display:flex;flex-direction:column;gap:5px;padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--paper)}
+.member-detail-stat b{font:800 21px 'Poppins',sans-serif;color:var(--wine);overflow-wrap:anywhere}
+.member-detail-stat span{font-size:10px;color:var(--muted)}
+.member-detail-card{margin:14px 0}
+.member-detail-card h2{font:800 19px 'Poppins',sans-serif;margin:0 0 10px}
+.ag-record{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ag-record:last-of-type{border-bottom:0}
+.ag-record b{display:block;font:700 13px 'Poppins',sans-serif}
+.ag-record small{display:block;margin-top:4px;color:var(--muted);font-size:10px}
+.ag-record p{margin:7px 0 0;font-size:12px;line-height:1.5}
+.ag-entry-form{display:grid;gap:11px;margin-top:20px;padding:17px;border-radius:15px;background:var(--soft)}
+.ag-entry-form h3{margin:0 0 3px;font:800 15px 'Poppins',sans-serif}
+@media(max-width:440px){
+ .profile-card{padding:21px 14px}
+ .profile-card h2{font-size:clamp(19px,5.1vw,23px);letter-spacing:-.05em}
+ .member-detail-head{gap:12px;padding:14px}
+ .member-detail-avatar{width:76px;height:76px}
+ .member-detail-head h1{font-size:clamp(19px,5.8vw,25px)}
+ .member-detail-stat{padding:13px}
+}
