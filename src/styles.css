@@ -362,3 +362,8 @@ input:focus,textarea:focus,select:focus{border-color:#b87b8c;box-shadow:0 0 0 3p
 }
 /* Avoid delayed synthetic clicks on older mobile browsers. */
 button,a,[role=button],input[type=checkbox],input[type=radio],select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* Keep the search control visibly focused even though its inner input resets outline. */
+.searchbox:focus-within{
+  border-color:var(--wine);
+  box-shadow:0 0 0 3px #c18b9a55;
+}
