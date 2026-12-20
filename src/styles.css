@@ -371,7 +371,7 @@ button,a,[role=button],input[type=checkbox],input[type=radio],select{-webkit-tap
 .profile-editor form{margin-top:16px}
 .profile-editor textarea{min-height:110px}
 .profile-editor small{display:block;text-align:right;font-size:10px;font-weight:500}
-.member-private-bio{margin:7px 0 0;color:var(--ink);font-size:11px;line-height:1.55;white-space:pre-wrap}
-.member-private-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:7px}
-.member-private-links a{font-size:10px;color:var(--wine);font-weight:700;text-decoration:underline;text-underline-offset:2px}
-@media(max-width:440px){.profile-editor{padding:18px}.member-private-links{gap:9px}}
+.member-bio{margin:7px 0 0;color:var(--ink);font-size:11px;line-height:1.55;white-space:pre-wrap}
+.member-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:7px}
+.member-links a{font-size:10px;color:var(--wine);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:440px){.profile-editor{padding:18px}.member-links{gap:9px}}
