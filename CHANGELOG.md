@@ -2,6 +2,14 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-20 — Public member profiles
+
+- Replaced the private-profile concept with member profiles visible to every authenticated CȘE Hub user.
+- Removed per-role visibility switches; members continue to edit only their own profile details.
+- Renamed the profile table to `member_profiles`, removed obsolete visibility flags, and updated RLS to allow reads by authenticated users while keeping writes owner-only.
+- Kept anonymous access disabled; profile details are not exposed to logged-out visitors or the public internet.
+
+
 ## 2026-12-20 — PWA and mobile interaction polish
 
 - Bumped the service-worker cache namespace to v4 so installed clients receive the updated shell.
