@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap');
 
 :root{
   font-family:'DM Sans',sans-serif;color:#30272a;background:#f4efe6;font-synthesis:none;text-rendering:optimizeLegibility;
@@ -375,3 +375,32 @@ button,a,[role=button],input[type=checkbox],input[type=radio],select{-webkit-tap
 .member-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:7px}
 .member-links a{font-size:10px;color:var(--wine);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:440px){.profile-editor{padding:18px}.member-links{gap:9px}}
+
+
+/* ── Typography trial · Poppins + Nunito ─────────────────────────
+   Poppins carries the visual hierarchy; Nunito keeps long-form UI
+   copy and form controls friendly and readable. */
+:root{font-family:'Nunito',sans-serif}
+body,button,input,textarea,select{font-family:'Nunito',sans-serif}
+.brand b,.hero h1,.page-title h1,.article-page h1,.login-card h1,
+.section-head h2,.announcement-card h3,.profile-card h2,.modal h2,
+.qr-head h3,.profile-editor h3,.doc-group h3,.meeting-feature h3,
+.list-card h3,.stats b,.date-tile b{
+  font-family:'Poppins',sans-serif;
+  font-weight:700;
+}
+.hero h1{font-weight:800;letter-spacing:-.055em}
+.page-title h1,.login-card h1{font-weight:800;letter-spacing:-.05em}
+.section-head h2,.announcement-card h3,.meeting-feature h3,.list-card h3{font-weight:700}
+.eyebrow,.primary,.outline,.danger-btn,.text-btn,.bottom-nav button,
+.member-row b,.quick-card b,.tag,.card-meta,.stats span,.brand small{
+  font-family:'Poppins',sans-serif;
+}
+.primary,.outline,.danger-btn,.text-btn,.bottom-nav button,.member-row b,.quick-card b{font-weight:700}
+.stats b{font-weight:800}
+.member-row small,.announcement-card p,.meeting-feature p,.list-card p,
+.article-body,.form-card>p,.profile-card p,.member-bio,.footer-note,
+label,input,textarea,select{font-family:'Nunito',sans-serif}
+label{font-weight:800}
+input,textarea,select{font-weight:600}
+button{font-weight:700}
