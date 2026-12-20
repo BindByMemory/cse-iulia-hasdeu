@@ -2,6 +2,11 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-20 — Student representation statistic
+
+- Replaced the home-page announcements count with “Elevi reprezentați”, displaying 1,059 based on the 2025–2026 school-year enrollment data for Colegiul Național „Iulia Hașdeu”.
+- Kept the meetings and active CȘE members counters unchanged; the announcements section and navigation remain available.
+
 ## 2026-12-20 — Public member profiles
 
 - Replaced the private-profile concept with member profiles visible to every authenticated CȘE Hub user.
