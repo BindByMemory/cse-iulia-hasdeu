@@ -339,3 +339,26 @@ input:focus,textarea:focus,select:focus{border-color:#b87b8c;box-shadow:0 0 0 3p
 .stats,.section-head,.meeting-feature,.empty-state,.quick-grid,.announcement-card,.list-card,.panel,.form-card,.doc-row,.qr-card,.profile-card{animation:softRise .55s cubic-bezier(.2,.7,.2,1) both}.stats{animation-delay:.08s}.section-head{animation-delay:.12s}.meeting-feature,.empty-state{animation-delay:.16s}.quick-card,.announcement-card,.member-row,.doc-row,.list-card,.meeting-feature,.panel,.form-card,.quick-grid button{transition:transform .24s cubic-bezier(.2,.7,.2,1),box-shadow .24s ease,border-color .24s ease}.quick-card:hover,.member-row:hover,.meeting-feature:hover,.list-card:hover,.panel:hover,.form-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px #40232b0d}.quick-card:active,button:active{transform:scale(.985)}.topbar{backdrop-filter:blur(14px);background:color-mix(in srgb,var(--paper) 91%,transparent)}.icon-btn,.primary,.outline,.danger-btn,.bottom-nav button{transition:all .22s cubic-bezier(.2,.7,.2,1)}
 @media(max-width:600px){.hero{min-height:300px;padding:34px 25px;border-radius:14px}.hero-copy{max-width:100%}.hero h1{font-size:clamp(39px,11vw,49px)}.hero p:not(.eyebrow){font-size:13px;max-width:270px}.hero-watermark{width:230px;right:-42px;top:56%;opacity:.85}.hero-watermark .brand-logo{opacity:.13}.hero:before{right:-95px;top:-150px}.hero:after{right:-40px;top:-100px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ── Mobile-first polish · 20 Dec 2026 ─────────────────────────── */
+/* Keep fixed navigation clear of the home indicator on modern phones. */
+.app{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.bottom-nav{height:calc(78px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+/* Touch controls meet a comfortable minimum target without changing desktop layout. */
+@media(pointer:coarse){
+  .icon-btn{width:44px;height:44px;min-width:44px;min-height:44px}
+  .bottom-nav button{min-width:44px;min-height:48px;padding:8px 4px}
+  .more-links button{min-height:44px}
+  .primary,.outline,.danger-btn{min-height:46px}
+}
+/* Do not leave hover-only visual states stuck after taps on touchscreens. */
+@media(hover:none),(pointer:coarse){
+  .icon-btn:hover{background:transparent;color:var(--ink);border-color:var(--line)}
+  .quick-card:hover,.member-row:hover,.meeting-feature:hover,.list-card:hover,.panel:hover,.form-card:hover{
+    transform:none;box-shadow:var(--shadow);border-color:var(--line)
+  }
+  .member-row:hover{background:transparent}
+  .bottom-nav button:hover{transform:none}
+}
+/* Avoid delayed synthetic clicks on older mobile browsers. */
+button,a,[role=button],input[type=checkbox],input[type=radio],select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
