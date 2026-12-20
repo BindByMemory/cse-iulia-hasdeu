@@ -2,6 +2,13 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-20 — Restore original typography and homepage identity
+
+- Restored the original DM Sans body font and Playfair Display heading font, removing the Poppins + Nunito trial overrides.
+- Replaced the homepage supporting line with the requested school-wide student-representation description.
+- Restored the homepage student-reach metric as 1,059 students, based on the published 2025–2026 enrollment figure for CNIH.
+
+
 ## 2026-12-20 — Member detail pages and AG participation history
 
 - Made each entry in the Council structure open a dedicated member profile with their profile photo, role, class/department, bio and contact links.
