@@ -2,6 +2,14 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-20 — Member detail pages and AG participation history
+
+- Made each entry in the Council structure open a dedicated member profile with their profile photo, role, class/department, bio and contact links.
+- Added a manually maintained AG participation history per member. BEx can add and remove dated entries with optional notes; records are explicitly labelled manual and are not inferred from QR confirmations.
+- Added a database table with RLS: authenticated active members can read the records; only BEx can insert, update or delete them.
+- Cropped profile photos to a centered 1:1 square without shrinking the source image, fixed profile-name typography with responsive Poppins sizing, and added a remove-photo control.
+- Standardized user-facing role labels to “BEx”.
+
 ## 2026-12-20 — Account menu, compact identity header and avatar uploads
 
 - Moved certificates, feedback, confidential alerts and the BEx QR verifier into a top-right account dropdown alongside sign-out.
