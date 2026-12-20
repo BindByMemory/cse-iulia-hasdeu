@@ -21,3 +21,4 @@ All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 - The member directory displays private details only when Supabase RLS returns them to an authorized viewer.
 - Basic roster data, account roles, QR issuance/verification, attendance workflows and existing profile records were not modified.
 - Reversal: remove the private-profile UI and directory join, then drop the private profile table and its policies; restore the previous generic BEx label.
+- Build follow-up: aligned the member-directory relationship type with Supabase's array-shaped PostgREST relation response.
