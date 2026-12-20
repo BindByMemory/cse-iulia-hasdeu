@@ -2,6 +2,13 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-20 — Keyboard skip navigation
+
+- Added a keyboard-only “Sari la conținut” link before the repeated application header and navigation.
+- Added a visible wine-and-cream focus treatment and a focus target on the main content landmark.
+- Kept the link out of the visual layout until keyboard focus reaches it; reduced-motion preferences are respected.
+- No role, authentication, attendance, QR, Supabase, private-profile, service-worker, or butterfly-asset behavior was changed.
+
 ## 2026-12-20 — Public member profiles
 
 - Replaced the private-profile concept with member profiles visible to every authenticated CȘE Hub user.
