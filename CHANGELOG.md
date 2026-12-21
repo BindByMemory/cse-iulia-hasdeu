@@ -2,6 +2,12 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-21 — Screen-reader announcements for app feedback
+
+- Marked existing error messages as atomic alert regions and success/status messages as atomic polite status regions, including sign-in, password setup, QR verification and the authenticated app shell.
+- Preserved the existing visual notices, dismissal controls, authentication, QR signing and verification behavior; no database, RLS, private-profile, service-worker or artwork changes.
+- Based on W3C WCAG 2.2 Technique ARIA19 for errors and ARIA22 for status messages.
+
 ## 2026-12-20 — Keyboard skip navigation
 
 - Added a keyboard-only “Sari la conținut” link before the repeated application header and navigation.
