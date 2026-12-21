@@ -483,3 +483,15 @@ button{font-weight:700}
 }
 @media(prefers-reduced-motion:reduce){.account-menu{animation:none}}
 
+
+/* Collective certificate workflow */
+.certificate-admin{max-width:760px;margin:18px auto;padding:22px}
+.certificate-admin h3{font-family:'Playfair Display',serif;font-size:21px;margin:0 0 9px}
+.certificate-admin form{margin-top:16px}
+.certificate-attendee-list{margin-top:24px}
+.certificate-attendee-list h4{font-family:'Playfair Display',serif;font-size:16px;margin:20px 0 8px;color:var(--wine)}
+.certificate-attendee-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.certificate-attendee-row b{display:block;font-size:11px}
+.certificate-attendee-row small{display:block;font-size:9px;color:var(--muted);margin-top:4px}
+.certificate-attendee-row .danger-btn{min-height:30px;padding:6px 9px}
+.dark .certificate-attendee-row .danger-btn{background:#38272b;color:#f0c4c5;border-color:#654047}
