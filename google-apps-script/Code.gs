@@ -70,7 +70,11 @@ function rebuildAnnex_(body, attendees) {
   var heading = found.getElement().getParent();
   while (heading.getParent().getType() !== DocumentApp.ElementType.BODY_SECTION) heading = heading.getParent();
   var index = body.getChildIndex(heading);
-  while (body.getNumChildren() > index + 1) body.removeChild(body.getChild(index + 1));
+  // Google Docs requires the final paragraph in a body section to remain.
+  // Remove old annex content but preserve that mandatory trailing paragraph.
+  while (body.getNumChildren() > index + 2) {
+    body.removeChild(body.getChild(index + 1));
+  }
   var data = [["Prenume Nume", "Clasa"]].concat(attendees.map(function(a) { return [a.name, a.className]; }));
   body.insertTable(index + 1, data);
 }
