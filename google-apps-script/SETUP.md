@@ -5,7 +5,7 @@
 2. Înlocuiește conținutul fișierului Code.gs cu tot codul din `google-apps-script/Code.gs`.
 3. Salvează și alege **Deploy → New deployment → Web app**.
 4. Setează **Execute as: Me** și **Who has access: Anyone**, apoi Deploy și autorizează accesul la Google Docs/Drive.
-5. Copiază URL-ul Web app (se termină în `/exec`). Introdu-l în CȘE Hub, în pagina Adeverințe, la „URL Google Apps Script”.
+5. În editorul Apps Script, deschide **Project Settings → Script Properties** și adaugă proprietatea `CSE_CERT_SECRET` cu o cheie privată lungă, generată de tine (nu o publica în repo).\n6. Copiază URL-ul Web app (se termină în `/exec`). În CȘE Hub, introdu URL-ul, cheia privată și linkul modelului în pagina Adeverințe.
 
 ## Modelul Google Docs
 - Introdu linkul documentului-model în CȘE Hub la „Link model Google Docs”.
