@@ -2,6 +2,12 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-21 — Restore account dropdown styling
+
+- Restored the missing account-menu layout, spacing, typography, borders, shadow, and wine/cream hover and focus states.
+- Added compact mobile sizing, dark-theme colours, reduced-motion handling, and a dismiss layer without changing menu items, role checks, navigation, or sign-out behavior.
+- CSS-only repair; no authentication, QR, attendance, database, RLS, service-worker, or butterfly artwork changes.
+
 ## 2026-12-21 — Screen-reader announcements for app feedback
 
 - Marked existing error messages as atomic alert regions and success/status messages as atomic polite status regions, including sign-in, password setup, QR verification and the authenticated app shell.
