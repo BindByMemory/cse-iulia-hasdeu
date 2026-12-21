@@ -60,7 +60,7 @@ function validatePayload_(p) {
   });
 }
 function extractId_(url) {
-  var match = String(url).match(/docs\\.google\\.com\\/document\\/d\\/([a-zA-Z0-9_-]+)/);
+  var match = String(url).match(/docs\.google\.com\/document\/d\/([a-zA-Z0-9_-]+)/);
   if (!match) throw new Error("Linkul trebuie să fie un document Google Docs valid.");
   return match[1];
 }
