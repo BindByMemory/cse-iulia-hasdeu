@@ -50,7 +50,9 @@ function doPost(e) {
   }
 }
 function validatePayload_(p) {
-  if (!p || !p.templateUrl || !p.eventDate || !Array.isArray(p.attendees)) throw new Error("Lipsește linkul modelului, data sau lista participanților.");\n  var secret = PropertiesService.getScriptProperties().getProperty("CSE_CERT_SECRET");\n  if (!secret || p.secret !== secret) throw new Error("Cheia de acces Google Apps Script este incorectă sau nu a fost configurată.");
+  if (!p || !p.templateUrl || !p.eventDate || !Array.isArray(p.attendees)) throw new Error("Lipsește linkul modelului, data sau lista participanților.");
+  var secret = PropertiesService.getScriptProperties().getProperty("CSE_CERT_SECRET");
+  if (!secret || p.secret !== secret) throw new Error("Cheia de acces Google Apps Script este incorectă sau nu a fost configurată.");
   extractId_(p.templateUrl);
   if (!p.attendees.length) throw new Error("Adaugă cel puțin un participant.");
   p.attendees.forEach(function(a) {
