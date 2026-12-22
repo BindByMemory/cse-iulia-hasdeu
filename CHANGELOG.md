@@ -2,6 +2,12 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-22 — Keyboard dismissal for the account menu
+
+- Added Escape-key dismissal while the account menu is open and returned keyboard focus to its trigger.
+- Added a stable trigger/panel relationship and an accurate open/close accessible name while preserving the existing disclosure-style interaction and visual design.
+- No role checks, navigation destinations, sign-out behavior, authentication, QR, attendance, database, RLS, service-worker, or butterfly artwork changes.
+
 ## 2026-12-21 — Restore account dropdown styling
 
 - Restored the missing account-menu layout, spacing, typography, borders, shadow, and wine/cream hover and focus states.
