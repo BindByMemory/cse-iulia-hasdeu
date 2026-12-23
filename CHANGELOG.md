@@ -2,6 +2,12 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-23 — Keyboard navigation for the account menu
+
+- Added menu semantics and keyboard focus management: opening moves focus to the first item; Arrow Up/Down wrap through items; Home/End move to the first/last item; Escape closes and restores focus to the trigger.
+- Removed the decorative dismiss layer from sequential keyboard navigation while preserving pointer dismissal.
+- Kept the existing account actions, role-gated QR entry, authentication, attendance, Supabase, RLS, service worker, private-profile data and butterfly artwork unchanged.
+
 ## 2026-12-22 — Keyboard dismissal for the account menu
 
 - Added Escape-key dismissal while the account menu is open and returned keyboard focus to its trigger.
