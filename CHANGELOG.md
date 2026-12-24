@@ -2,6 +2,11 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-24 — Fix member creation class lookup permissions
+
+- Add a narrowly scoped `SELECT` grant on `public.classes` for `service_role`, used by the `create-member` Edge Function to validate a class before inviting a member.
+- No privileges are added for `anon` or `authenticated`; existing RLS policies and BEx authorization remain unchanged.
+
 ## 2026-12-24 — Member creation class diagnostics
 
 - Separate a genuine missing-class result from a database/API query failure in `create-member`.
