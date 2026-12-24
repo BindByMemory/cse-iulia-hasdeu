@@ -2,6 +2,11 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-24 — QR verification diagnostics
+
+- Show the actual, non-empty Supabase RPC error message when six QR codes are rejected, instead of replacing every server-side failure with the same expired/invalid message.
+- Keep the existing six-code consecutive-window checks, BEx-only authorization, HMAC signature validation, replay protection, and token expiry rules unchanged. No database function, RLS policy, migration, or QR signing behavior changed.
+
 ## 2026-12-24 — Expose account-creation error details
 
 - Updated the BEx member-creation form to read the JSON error response from Supabase `create-member` Edge Function HTTP errors, instead of displaying only the generic `Edge Function returned a non-2xx status code` message.
