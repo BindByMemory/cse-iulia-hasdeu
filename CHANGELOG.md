@@ -1,64 +1,118 @@
-import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { createClient } from "npm:@supabase/supabase-js@2";
+# Changelog
 
-const cors = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
-const json = (body: unknown, status=200) => new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type":"application/json" } });
+All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
-Deno.serve(async (req: Request) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers:cors });
-  if (req.method !== "POST") return json({error:"Metodă neacceptată."},405);
-  try {
-    const authHeader=req.headers.get("Authorization");
-    if(!authHeader?.startsWith("Bearer ")) return json({error:"Autentificare necesară."},401);
-    const url=Deno.env.get("SUPABASE_URL")!;
-    const publishable=JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS")!);
-    const secret=JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS")!);
-    const caller=createClient(url,publishable.default,{global:{headers:{Authorization:authHeader}}});
-    const result=await caller.auth.getUser();
-    if(result.error||!result.data.user) return json({error:"Sesiune invalidă."},401);
-    const admin=createClient(url,secret.default,{auth:{autoRefreshToken:false,persistSession:false}});
-    const actorResult=await admin.from("profiles").select("id,role,active").eq("id",result.data.user.id).maybeSingle();
-    const actor=actorResult.data;
-    if(actorResult.error||!actor||actor.role!=="bex"||!actor.active) return json({error:"Doar membrii activi ai Biroului executiv pot crea conturi."},403);
+## 2026-12-24 — Member creation class diagnostics
 
-    const body=await req.json();
-    const email=String(body.email||"").trim().toLowerCase();
-    const full_name=String(body.full_name||"").trim();
-    const role=body.role;
-    const class_id=String(body.class_id||"");
-    const department=String(body.department||"").trim();
-    if(!/^\S+@\S+\.\S+$/.test(email)||full_name.length<3||!["representative","delegate","department_director","cmeb_mandated"].includes(role)||(role==="department_director"?!department:role==="cmeb_mandated"?Boolean(class_id):!class_id))
-      return json({error:"Verifică numele, e-mailul, rolul și clasa sau departamentul."},400);
-    if(role!=="department_director"&&role!=="cmeb_mandated"){
-      const classResult=await admin.from("classes").select("id").eq("id",class_id).maybeSingle();
-      if(classResult.error||!classResult.data)return json({error:"Clasa selectată nu există."},400);
-    }
+- Separate a genuine missing-class result from a database/API query failure in `create-member`.
+- Return the underlying query error for diagnosis instead of incorrectly reporting every failure as a missing class.
+- No invitation, profile, role, or authorization behavior changed.
 
-    // Supabase sends a one-time invitation link. No temporary password is exposed or emailed.
-    const invited=await admin.auth.admin.inviteUserByEmail(email,{
-      data:{full_name,role},
-    });
-    if(invited.error||!invited.data.user) return json({error:invited.error?.message||"Invitația nu a putut fi trimisă."},400);
+## 2026-12-24 — Fix QR verifier column ambiguity
 
-    const profileResult=await admin.from("profiles").insert({
-      id:invited.data.user.id,
-      full_name,
-      class_id:role==="department_director"||role==="cmeb_mandated"?null:class_id,
-      role,
-      department:role==="department_director"?department:null,
-      active:true
-    });
-    if(profileResult.error){
-      await admin.auth.admin.deleteUser(invited.data.user.id);
-      const message=profileResult.error.message;
-      return json({error:message.includes("profiles_one_active_representative")?"Clasa are deja un reprezentant activ.":message.includes("maximum")?"Clasa are deja trei delegați activi.":"Profilul nu a putut fi creat: "+message},400);
-    }
-    return json({ok:true,user_id:invited.data.user.id,invitation_sent:true});
-  } catch (e) {
-    return json({error:e instanceof Error?e.message:"Eroare internă."},500);
-  }
-});
+- Qualify `profiles.full_name` and `profiles.active` in the secure QR verifier to avoid collision with its `RETURNS TABLE` output variables.
+- Preserve BEx authorization, six consecutive signed codes, freshness checks, HMAC verification, and replay protection.
+
+## 2026-12-24 — QR verification diagnostics
+
+- Show the actual, non-empty Supabase RPC error message when six QR codes are rejected, instead of replacing every server-side failure with the same expired/invalid message.
+- Keep the existing six-code consecutive-window checks, BEx-only authorization, HMAC signature validation, replay protection, and token expiry rules unchanged. No database function, RLS policy, migration, or QR signing behavior changed.
+
+## 2026-12-24 — Expose account-creation error details
+
+- Updated the BEx member-creation form to read the JSON error response from Supabase `create-member` Edge Function HTTP errors, instead of displaying only the generic `Edge Function returned a non-2xx status code` message.
+- Preserved the existing Edge Function, role validation, invitation flow, authentication, and database policies. No backend secrets, RLS policies, migrations, or account records were changed.
+
+## 2026-12-24 — Member profile actions and avatar rendering
+
+- Removed the always-visible BEx account deletion button from the Council structure list; moved the same role- and member-type-gated action into the opened member profile, retaining password confirmation and the existing server-side delete function.
+- Normalized the embedded `member_profiles` relation through a small accessor that safely handles the one-to-one object returned by PostgREST and the array shape inferred by the existing Supabase TypeScript client. The live schema confirms `member_profiles.user_id` is the primary-key foreign key to `profiles.id`; indexing the relation as `[0]` hid uploaded avatars and profile details at runtime.
+- Verified live RLS for `member_profiles` remains authenticated-read and owner-write; no policies, migrations, role gates, authentication, attendance, QR, service worker, private-profile table or butterfly artwork were changed.
+
+## 2026-12-23 — Keyboard navigation for the account menu
+
+- Added menu semantics and keyboard focus management: opening moves focus to the first item; Arrow Up/Down wrap through items; Home/End move to the first/last item; Escape closes and restores focus to the trigger.
+- Removed the decorative dismiss layer from sequential keyboard navigation while preserving pointer dismissal.
+- Kept the existing account actions, role-gated QR entry, authentication, attendance, Supabase, RLS, service worker, private-profile data and butterfly artwork unchanged.
+
+## 2026-12-22 — Keyboard dismissal for the account menu
+
+- Added Escape-key dismissal while the account menu is open and returned keyboard focus to its trigger.
+- Added a stable trigger/panel relationship and an accurate open/close accessible name while preserving the existing disclosure-style interaction and visual design.
+- No role checks, navigation destinations, sign-out behavior, authentication, QR, attendance, database, RLS, service-worker, or butterfly artwork changes.
+
+## 2026-12-21 — Restore account dropdown styling
+
+- Restored the missing account-menu layout, spacing, typography, borders, shadow, and wine/cream hover and focus states.
+- Added compact mobile sizing, dark-theme colours, reduced-motion handling, and a dismiss layer without changing menu items, role checks, navigation, or sign-out behavior.
+- CSS-only repair; no authentication, QR, attendance, database, RLS, service-worker, or butterfly artwork changes.
+
+## 2026-12-21 — Screen-reader announcements for app feedback
+
+- Marked existing error messages as atomic alert regions and success/status messages as atomic polite status regions, including sign-in, password setup, QR verification and the authenticated app shell.
+- Preserved the existing visual notices, dismissal controls, authentication, QR signing and verification behavior; no database, RLS, private-profile, service-worker or artwork changes.
+- Based on W3C WCAG 2.2 Technique ARIA19 for errors and ARIA22 for status messages.
+
+## 2026-12-20 — Keyboard skip navigation
+
+- Added a keyboard-only “Sari la conținut” link before the repeated application header and navigation.
+- Added a visible wine-and-cream focus treatment and a focus target on the main content landmark.
+- Kept the link out of the visual layout until keyboard focus reaches it; reduced-motion preferences are respected.
+- No role, authentication, attendance, QR, Supabase, private-profile, service-worker, or butterfly-asset behavior was changed.
+
+## 2026-12-20 — Restore original typography and homepage identity
+
+- Restored the original DM Sans body font and Playfair Display heading font, removing the Poppins + Nunito trial overrides.
+- Replaced the homepage supporting line with the requested school-wide student-representation description.
+- Restored the homepage student-reach metric as 1,059 students, based on the published 2025–2026 enrollment figure for CNIH.
+
+
+## 2026-12-20 — Member detail pages and AG participation history
+
+- Made each entry in the Council structure open a dedicated member profile with their profile photo, role, class/department, bio and contact links.
+- Added a manually maintained AG participation history per member. BEx can add and remove dated entries with optional notes; records are explicitly labelled manual and are not inferred from QR confirmations.
+- Added a database table with RLS: authenticated active members can read the records; only BEx can insert, update or delete them.
+- Cropped profile photos to a centered 1:1 square without shrinking the source image, fixed profile-name typography with responsive Poppins sizing, and added a remove-photo control.
+- Standardized user-facing role labels to “BEx”.
+
+## 2026-12-20 — Account menu, compact identity header and avatar uploads
+
+- Moved certificates, feedback, confidential alerts and the BEx QR verifier into a top-right account dropdown alongside sign-out.
+- Kept the five primary destinations in the bottom navigation and removed the extra strip beneath it.
+- Prevented long account names and role labels from wrapping awkwardly in the mobile header; added safe truncation and profile-name wrapping behavior.
+- Added direct PNG, JPG/JPEG and WebP profile-photo uploads to a dedicated public avatar bucket, limited to 5 MB; authenticated users can read avatars while each account can upload only into its own storage folder.
+
+## 2026-12-20 — Poppins + Nunito typography trial
+
+- Added Poppins for headings, key labels, navigation, and bold UI emphasis.
+- Added Nunito for body copy, form fields, and longer reading text.
+- Kept the existing wine/cream palette, layout, spacing, and butterfly artwork unchanged so the typography can be evaluated independently.
+
+## 2026-12-20 — Public member profiles
+
+- Replaced the private-profile concept with member profiles visible to every authenticated CȘE Hub user.
+- Removed per-role visibility switches; members continue to edit only their own profile details.
+- Renamed the profile table to `member_profiles`, removed obsolete visibility flags, and updated RLS to allow reads by authenticated users while keeping writes owner-only.
+- Kept anonymous access disabled; profile details are not exposed to logged-out visitors or the public internet.
+
+
+## 2026-12-20 — PWA and mobile interaction polish
+
+- Bumped the service-worker cache namespace to v4 so installed clients receive the updated shell.
+- Replaced the obsolete precached icon path with the butterfly app icon used by the current manifest.
+- Pre-cached the Vite entry JavaScript and CSS assets during service-worker installation, improving first-install offline resilience.
+- Preserved the rule that authentication, Supabase API, storage, and private routes are never cached.
+- Added safe-area spacing for fixed bottom navigation and increased touch targets on coarse-pointer devices.
+- Suppressed hover-only sticky states on touchscreens while retaining desktop hover treatments.
+- No database schema, authentication, member-role, QR, or RLS behavior was changed.
+
+## 2026-12-20 — BEx title and private member profiles
+
+- Changed the BEx role label from the generic executive/member wording to “BEx CȘE” in the profile badge and role labels.
+- Added a private member-profile table for biography, avatar URL, contact email, Instagram and LinkedIn links.
+- Added database-enforced row-level policies: owners can manage their own details; active BEx members and department directors can view only profiles whose corresponding visibility option is enabled. Both visibility options default to false.
+- Added profile editing, URL/email validation, and separate visibility controls in the Profile page.
+- The member directory displays private details only when Supabase RLS returns them to an authorized viewer.
+- Basic roster data, account roles, QR issuance/verification, attendance workflows and existing profile records were not modified.
+- Reversal: remove the private-profile UI and directory join, then drop the private profile table and its policies; restore the previous generic BEx label.
+- Build follow-up: aligned the member-directory relationship type with Supabase's array-shaped PostgREST relation response.
