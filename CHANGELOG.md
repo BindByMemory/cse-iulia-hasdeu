@@ -2,6 +2,12 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-24 — Member profile actions and avatar rendering
+
+- Removed the always-visible BEx account deletion button from the Council structure list; moved the same role- and member-type-gated action into the opened member profile, retaining password confirmation and the existing server-side delete function.
+- Normalized the embedded `member_profiles` relation through a small accessor that safely handles the one-to-one object returned by PostgREST and the array shape inferred by the existing Supabase TypeScript client. The live schema confirms `member_profiles.user_id` is the primary-key foreign key to `profiles.id`; indexing the relation as `[0]` hid uploaded avatars and profile details at runtime.
+- Verified live RLS for `member_profiles` remains authenticated-read and owner-write; no policies, migrations, role gates, authentication, attendance, QR, service worker, private-profile table or butterfly artwork were changed.
+
 ## 2026-12-23 — Keyboard navigation for the account menu
 
 - Added menu semantics and keyboard focus management: opening moves focus to the first item; Arrow Up/Down wrap through items; Home/End move to the first/last item; Escape closes and restores focus to the trigger.
