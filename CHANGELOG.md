@@ -2,6 +2,11 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-24 — Fix QR verifier column ambiguity
+
+- Qualify `profiles.full_name` and `profiles.active` in the secure QR verifier to avoid collision with its `RETURNS TABLE` output variables.
+- Preserve BEx authorization, six consecutive signed codes, freshness checks, HMAC verification, and replay protection.
+
 ## 2026-12-24 — QR verification diagnostics
 
 - Show the actual, non-empty Supabase RPC error message when six QR codes are rejected, instead of replacing every server-side failure with the same expired/invalid message.
