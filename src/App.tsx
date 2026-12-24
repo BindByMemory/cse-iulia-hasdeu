@@ -80,7 +80,7 @@ export default function App(){
   void (async()=>{
     try{
       const {data,error}=await supabase.rpc("verify_member_qr_sequence",{p_tokens:qrSequence});
-      if(error){setQrError("Nu am putut confirma legitimația. Secvența poate fi expirată sau invalidă.");}
+      if(error){const detail=typeof error.message==="string"?error.message.trim():"";setQrError(detail||"Nu am putut confirma legitimația. Secvența poate fi expirată sau invalidă.");}
       else if(data?.[0]){setQrResult(data[0]);}
       else{setQrError("Codurile au fost citite, dar serverul nu a returnat o identitate. Încearcă din nou.");}
     }catch{
