@@ -496,3 +496,5 @@ button{font-weight:700}
 .certificate-attendee-row small{display:block;font-size:9px;color:var(--muted);margin-top:4px}
 .certificate-attendee-row .danger-btn{min-height:30px;padding:6px 9px}
 .dark .certificate-attendee-row .danger-btn{background:#38272b;color:#f0c4c5;border-color:#654047}
+
+@media(max-width:520px){.member-danger-zone{align-items:stretch;flex-direction:column}.member-danger-zone .danger-btn{width:100%;justify-content:center}}
