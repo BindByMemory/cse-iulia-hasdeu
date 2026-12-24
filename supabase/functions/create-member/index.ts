@@ -35,7 +35,8 @@ Deno.serve(async (req: Request) => {
       return json({error:"Verifică numele, e-mailul, rolul și clasa sau departamentul."},400);
     if(role!=="department_director"&&role!=="cmeb_mandated"){
       const classResult=await admin.from("classes").select("id").eq("id",class_id).maybeSingle();
-      if(classResult.error||!classResult.data)return json({error:"Clasa selectată nu există."},400);
+      if(classResult.error)return json({error:"Eroare la verificarea clasei: "+classResult.error.message},500);
+      if(!classResult.data)return json({error:"Clasa selectată nu există în baza de date (ID: "+class_id+"). Reîncarcă lista claselor și încearcă din nou."},400);
     }
 
     // Supabase sends a one-time invitation link. No temporary password is exposed or emailed.

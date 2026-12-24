@@ -2,6 +2,12 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-24 — Member creation class diagnostics
+
+- Separate a genuine missing-class result from a database/API query failure in `create-member`.
+- Return the underlying query error for diagnosis instead of incorrectly reporting every failure as a missing class.
+- No invitation, profile, role, or authorization behavior changed.
+
 ## 2026-12-24 — Fix QR verifier column ambiguity
 
 - Qualify `profiles.full_name` and `profiles.active` in the secure QR verifier to avoid collision with its `RETURNS TABLE` output variables.
