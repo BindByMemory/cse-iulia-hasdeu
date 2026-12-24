@@ -2,6 +2,11 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-24 — Expose account-creation error details
+
+- Updated the BEx member-creation form to read the JSON error response from Supabase `create-member` Edge Function HTTP errors, instead of displaying only the generic `Edge Function returned a non-2xx status code` message.
+- Preserved the existing Edge Function, role validation, invitation flow, authentication, and database policies. No backend secrets, RLS policies, migrations, or account records were changed.
+
 ## 2026-12-24 — Member profile actions and avatar rendering
 
 - Removed the always-visible BEx account deletion button from the Council structure list; moved the same role- and member-type-gated action into the opened member profile, retaining password confirmation and the existing server-side delete function.
