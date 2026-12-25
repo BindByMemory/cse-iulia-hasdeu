@@ -2,6 +2,12 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-25 — Icon-only contact links in Members directory
+
+- Replace visible blue Instagram, e-mail, and LinkedIn text links in member rows with compact icon-only links.
+- Reuse the profile's existing mail, Instagram, and LinkedIn icon treatments; preserve each destination and leave the individual member profile unchanged.
+- Stop icon-link clicks from bubbling to the clickable member row.
+
 ## 2026-12-25 — Remove biography from the Members directory
 
 - Remove the member-written biography from each row in the Members directory to keep the roster compact and readable.
