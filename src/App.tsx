@@ -3,7 +3,7 @@ import type { FormEvent, ReactNode } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "./lib/supabase";
 import { QRCodeSVG } from "qrcode.react";
-import { Home, CalendarDays, Megaphone, Users, UserRound, Moon, Sun, Plus, Search, Pin, ChevronRight, LogOut, Send, ShieldAlert, MessageSquareHeart, LockKeyhole, Trash2, RefreshCw, CheckCircle2, AlertCircle, X, CalendarCheck, UserPlus, ChevronDown } from "lucide-react";
+import { Home, CalendarDays, Megaphone, Users, UserRound, Moon, Sun, Plus, Search, Pin, ChevronRight, LogOut, Send, ShieldAlert, MessageSquareHeart, LockKeyhole, Trash2, RefreshCw, CheckCircle2, AlertCircle, X, CalendarCheck, UserPlus, ChevronDown, Mail } from "lucide-react";
 
 type Role = "bex" | "representative" | "delegate" | "department_director" | "cmeb_mandated";
 type Profile = { id:string; full_name:string; class_id:string|null; role:Role; department:string|null; position:string|null; active:boolean };
