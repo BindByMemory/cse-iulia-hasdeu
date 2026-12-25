@@ -2,6 +2,12 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-25 — Collapsible member information and social icons
+
+- Make the member profile information section collapsible with a clear disclosure chevron.
+- Replace text-only contact links with compact, accessible icon links for email, Instagram, and LinkedIn; Instagram and LinkedIn marks are inline SVG vectors.
+- Preserve the existing profile data, destinations, and visibility rules.
+
 ## 2026-12-25 — Fix profile contact email validation
 
 - Correct the email validation regular expression in the profile form so normal addresses such as `nacuyannisgabriel@gmail.com` are accepted.

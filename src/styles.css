@@ -372,9 +372,22 @@ button,a,[role=button],input[type=checkbox],input[type=radio],select{-webkit-tap
 .profile-editor textarea{min-height:110px}
 .profile-editor small{display:block;text-align:right;font-size:10px;font-weight:500}
 .member-bio{margin:7px 0 0;color:var(--ink);font-size:11px;line-height:1.55;white-space:pre-wrap}
-.member-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:7px}
-.member-links a{font-size:10px;color:var(--wine);font-weight:700;text-decoration:underline;text-underline-offset:2px}
-@media(max-width:440px){.profile-editor{padding:18px}.member-links{gap:9px}}
+.member-info-card{padding:0;overflow:hidden}
+.member-info-details>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px;cursor:pointer;list-style:none;user-select:none}
+.member-info-details>summary::-webkit-details-marker{display:none}
+.member-info-details>summary h2{margin:0}
+.member-info-details>summary .eyebrow{margin:0 0 5px}
+.member-info-chevron{flex:0 0 auto;color:var(--wine);transition:transform .2s ease}
+.member-info-details:not([open]) .member-info-chevron{transform:rotate(-90deg)}
+.member-info-content{padding:0 22px 20px;animation:memberInfoReveal .18s ease-out}
+.member-info-content .member-bio{margin:0 0 13px;font-size:13px;line-height:1.7}
+.member-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.member-social-link{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--line);border-radius:13px;color:var(--wine);background:var(--paper);transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.member-social-link svg{width:20px;height:20px;display:block}
+.member-social-link:hover{background:var(--soft);border-color:var(--wine);transform:translateY(-1px)}
+.member-social-link:focus-visible,.member-info-details>summary:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+@keyframes memberInfoReveal{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:440px){.profile-editor{padding:18px}.member-links{gap:9px}.member-info-details>summary{padding:18px}.member-info-content{padding:0 18px 18px}}
 
 
 
