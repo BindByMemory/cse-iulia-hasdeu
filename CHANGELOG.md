@@ -2,6 +2,11 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-25 — Fix profile contact email validation
+
+- Correct the email validation regular expression in the profile form so normal addresses such as `nacuyannisgabriel@gmail.com` are accepted.
+- Keep trimming surrounding whitespace and reject malformed addresses.
+
 ## 2026-12-24 — Fix member creation class lookup permissions
 
 - Add a narrowly scoped `SELECT` grant on `public.classes` for `service_role`, used by the `create-member` Edge Function to validate a class before inviting a member.
