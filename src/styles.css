@@ -21,7 +21,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .butterfly{font-family:Georgia,serif;font-size:30px;transform:rotate(-30deg);line-height:1}
 .brand-letters{position:absolute;font-family:Georgia,serif;font-weight:bold;font-size:8px;bottom:5px;letter-spacing:1px}
 .top-actions{display:flex;align-items:center;gap:9px}
-.icon-btn{width:39px;height:39px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);display:grid;place-items:center}
+.icon-btn{width:44px;height:44px;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);display:grid;place-items:center}
 .icon-btn:hover{border-color:var(--wine);color:var(--wine);background:var(--wine-soft)}
 .icon-btn svg{width:17px;height:17px}
 .demo-banner{min-height:31px;background:#eee6dc;color:#78645c;text-align:center;padding:7px 12px;font-size:9px;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:center;align-items:center;gap:7px;border-bottom:1px solid #e5dacf}
