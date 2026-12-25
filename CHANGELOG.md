@@ -2,6 +2,12 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-25 — Increase header icon-button touch targets
+
+- Increase the shared header icon buttons from 39 × 39 px to 44 × 44 px, including explicit minimum dimensions, for more comfortable pointer and touch use.
+- Preserve the existing circular shape, icon size, wine/cream styling, labels, and button actions.
+- CSS-only change; no routes, roles, authentication, attendance, QR, database, RLS, PWA caching, or butterfly artwork changes.
+
 ## 2026-12-25 — Icon-only contact links in Members directory
 
 - Replace visible blue Instagram, e-mail, and LinkedIn text links in member rows with compact icon-only links.
