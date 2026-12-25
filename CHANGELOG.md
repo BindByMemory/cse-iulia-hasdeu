@@ -2,6 +2,11 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-25 — Remove biography from the Members directory
+
+- Remove the member-written biography from each row in the Members directory to keep the roster compact and readable.
+- Preserve member biographies in the individual member profile and keep contact links and profile editing unchanged.
+
 ## 2026-12-25 — Collapsible member information and social icons
 
 - Make the member profile information section collapsible with a clear disclosure chevron.
