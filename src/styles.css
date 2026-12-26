@@ -511,3 +511,12 @@ button{font-weight:700}
 .dark .certificate-attendee-row .danger-btn{background:#38272b;color:#f0c4c5;border-color:#654047}
 
 @media(max-width:520px){.member-danger-zone{align-items:stretch;flex-direction:column}.member-danger-zone .danger-btn{width:100%;justify-content:center}}
+
+/* Respect system-level reduced-motion preferences across the whole app. */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{
+    animation:none!important;
+    transition-property:color,background-color,border-color,box-shadow!important;
+  }
+}
