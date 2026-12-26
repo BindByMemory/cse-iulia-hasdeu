@@ -2,6 +2,12 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-26 — Respect system reduced-motion preferences
+
+- Add a global `prefers-reduced-motion: reduce` safeguard that disables non-essential CSS keyframe animations and spatial transitions throughout the app, and turns off smooth scrolling for users who request reduced motion.
+- Preserve immediate functional state changes and subtle colour, background, border, and shadow feedback.
+- CSS-only accessibility improvement; no changes to roles, authentication, attendance, QR signing, Supabase, RLS, private data, service-worker caching, or butterfly artwork.
+
 ## 2026-12-25 — Increase header icon-button touch targets
 
 - Increase the shared header icon buttons from 39 × 39 px to 44 × 44 px, including explicit minimum dimensions, for more comfortable pointer and touch use.
