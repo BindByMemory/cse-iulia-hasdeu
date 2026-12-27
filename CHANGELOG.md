@@ -155,3 +155,10 @@ All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 - Basic roster data, account roles, QR issuance/verification, attendance workflows and existing profile records were not modified.
 - Reversal: remove the private-profile UI and directory join, then drop the private profile table and its policies; restore the previous generic BEx label.
 - Build follow-up: aligned the member-directory relationship type with Supabase's array-shaped PostgREST relation response.
+
+## 2026-12-27 — Restore visible keyboard focus on form controls
+
+- Restore a clear 3px wine-rose focus outline for keyboard-focused inputs, textareas and selects after the general focused-field styling.
+- Preserve the existing pointer/focus appearance, wine/cream palette and form behavior.
+- No authentication, role, attendance, QR, service-worker, database or RLS behavior changed.
+- Reversal: remove the final `:focus-visible` form-control rule from `src/styles.css`.
