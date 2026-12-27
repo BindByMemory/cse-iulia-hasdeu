@@ -520,3 +520,12 @@ button{font-weight:700}
     transition-property:color,background-color,border-color,box-shadow!important;
   }
 }
+
+/* Keep a high-contrast keyboard indicator on form controls. The general
+   :focus rule above intentionally removes the browser default outline; this
+   later :focus-visible rule restores a clear indicator for keyboard users. */
+input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:3px solid #c18b9a;
+  outline-offset:2px;
+  border-color:#b87b8c;
+}
