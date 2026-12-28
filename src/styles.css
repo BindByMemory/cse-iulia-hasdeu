@@ -10,7 +10,13 @@ html{scroll-behavior:smooth}
 body{margin:0;min-width:320px;background:var(--cream)}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer;transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #c18b9a;outline-offset:2px}
+button:focus-visible,/* Give keyboard users a consistent visible focus indicator on non-form controls. */
+button:focus-visible,a:focus-visible,[role="button"]:focus-visible,summary:focus-visible{
+  outline:3px solid #c18b9a;
+  outline-offset:3px;
+}
+
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #c18b9a;outline-offset:2px}
 .app{min-height:100vh;padding-bottom:100px;color:var(--ink);background:var(--cream)}
 .dark{--cream:#211a1d;--paper:#2c2428;--ink:#f2e9e7;--muted:#b7a9ac;--line:#46383d;--soft:#382d32;--wine-soft:#46313a;--shadow:0 12px 35px #0003;background:var(--cream)}
 .topbar{height:74px;padding:0 max(22px,calc((100vw - 1060px)/2));display:flex;align-items:center;justify-content:space-between;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
