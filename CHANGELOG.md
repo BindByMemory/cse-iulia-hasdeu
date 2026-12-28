@@ -2,6 +2,12 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-28 — Restore visible keyboard focus on links and buttons
+
+- Add a consistent wine-rose focus outline to buttons, links, elements with `role="button"`, and disclosure summaries when reached by keyboard.
+- Preserve the existing more specific focus treatments for account-menu items, member social links, and the skip link.
+- CSS-only accessibility improvement; no changes to application actions, roles, authentication, attendance, QR signing, Supabase, RLS, private-profile visibility, service-worker caching, or butterfly artwork.
+
 ## 2026-12-26 — Respect system reduced-motion preferences
 
 - Add a global `prefers-reduced-motion: reduce` safeguard that disables non-essential CSS keyframe animations and spatial transitions throughout the app, and turns off smooth scrolling for users who request reduced motion.
