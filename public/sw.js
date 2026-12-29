@@ -84,3 +84,36 @@ self.addEventListener("fetch", event => {
     })
   );
 });
+
+self.addEventListener("push", event => {
+  let payload = {};
+  try {
+    payload = event.data ? event.data.json() : {};
+  } catch {
+    payload = { body: event.data ? event.data.text() : "" };
+  }
+  const title = typeof payload.title === "string" && payload.title.trim()
+    ? payload.title.slice(0, 120)
+    : "CȘE Hub";
+  const body = typeof payload.body === "string" ? payload.body.slice(0, 220) : "Ai o notificare nouă.";
+  event.waitUntil(self.registration.showNotification(title, {
+    body,
+    icon: "/butterfly-icon.svg?v=3",
+    badge: "/butterfly-icon.svg?v=3",
+    tag: typeof payload.tag === "string" ? payload.tag.slice(0, 120) : undefined,
+    data: { url: "/" },
+    renotify: false
+  }));
+});
+
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const client of windows) {
+      if ("focus" in client) return client.focus();
+    }
+    return self.clients.openWindow("/");
+  })());
+});
+
