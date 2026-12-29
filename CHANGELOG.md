@@ -2,6 +2,12 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-29 — Remove duplicate keyboard-focus selector
+
+- Remove a repeated `button:focus-visible` selector from the shared non-form focus rule; keep the same outline, offset, and coverage for buttons, links, button roles, and disclosure summaries.
+- Preserve the separate input, textarea, and select focus treatment.
+- CSS-only cleanup; no visual, functional, role, authentication, attendance, QR, database, RLS, privacy, service-worker, or butterfly-artwork changes.
+
 ## 2026-12-28 — Restore visible keyboard focus on links and buttons
 
 - Add a consistent wine-rose focus outline to buttons, links, elements with `role="button"`, and disclosure summaries when reached by keyboard.
