@@ -92,16 +92,16 @@ Deno.serve(async req => {
     .limit(500);
   if (jobsError) return json({ error: "Could not load delivery jobs." }, 500);
 
-  const vapidPublic = Deno.env.get("VAPID_PUBLIC_KEY");
+  const vapidPublic = Deno.env.get("VAPID_PUBLIC_KEY") || "BKBtSuXzK5DYsl9kC_kwOGBE033hcKHp4COP7gAcB4CTTSzLYcpT6k70VaA99fkSHEhZrMjkENjPTcJTIQ_tyfE";
   const vapidPrivate = Deno.env.get("VAPID_PRIVATE_KEY");
-  const vapidSubject = Deno.env.get("VAPID_SUBJECT");
+  const vapidSubject = Deno.env.get("VAPID_SUBJECT") || "https://cse-iulia-hasdeu.vercel.app";
   const resendKey = Deno.env.get("RESEND_API_KEY");
   const emailFrom = Deno.env.get("EMAIL_FROM");
   const appBaseUrl = Deno.env.get("APP_BASE_URL") || "https://cse-iulia-hasdeu.vercel.app";
   const needsPush = jobs?.some(job => job.channel === "push") ?? false;
   const needsEmail = jobs?.some(job => job.channel === "email") ?? false;
   const missing: string[] = [];
-  if (needsPush && (!vapidPublic || !vapidPrivate || !vapidSubject)) missing.push("VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT");
+  if (needsPush && !vapidPrivate) missing.push("VAPID_PRIVATE_KEY");
   if (needsEmail && (!resendKey || !emailFrom)) missing.push("RESEND_API_KEY, EMAIL_FROM");
 
   if (needsPush && vapidPublic && vapidPrivate && vapidSubject) {
