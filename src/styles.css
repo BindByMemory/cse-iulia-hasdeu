@@ -10,7 +10,7 @@ html{scroll-behavior:smooth}
 body{margin:0;min-width:320px;background:var(--cream)}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer;transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease}
-button:focus-visible,/* Give keyboard users a consistent visible focus indicator on non-form controls. */
+/* Give keyboard users a consistent visible focus indicator on non-form controls. */
 button:focus-visible,a:focus-visible,[role="button"]:focus-visible,summary:focus-visible{
   outline:3px solid #c18b9a;
   outline-offset:3px;
