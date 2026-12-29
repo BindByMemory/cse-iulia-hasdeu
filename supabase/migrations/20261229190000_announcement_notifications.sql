@@ -108,7 +108,7 @@ create or replace function private.prevent_announcement_delivery_changes()
 returns trigger
 language plpgsql
 set search_path = ''
-as $
+as $function$
 begin
   if new.target_roles is distinct from old.target_roles
      or new.notify_push is distinct from old.notify_push
@@ -117,7 +117,7 @@ begin
   end if;
   return new;
 end;
-$;
+$function$;
 
 revoke all on function private.prevent_announcement_delivery_changes() from public, anon, authenticated;
 
