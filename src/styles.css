@@ -535,3 +535,27 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{
   outline-offset:2px;
   border-color:#b87b8c;
 }
+
+
+/* Notification centre and announcement delivery controls. */
+.notification-bell{position:relative}
+.notification-count{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--wine);color:#fff;font-size:9px;font-weight:800;display:grid;place-items:center;border:2px solid var(--paper)}
+.notification-settings{display:grid;gap:12px}
+.notification-controls{display:flex;gap:8px;flex-wrap:wrap}
+.notification-item{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left;padding:16px;margin:0 0 10px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);cursor:pointer}
+.notification-item.unread{border-color:#c9959d;background:var(--wine-soft)}
+.notification-item b{font-family:'Playfair Display',serif;font-size:17px}
+.notification-item>span:not(.notification-item-top){font-size:13px;line-height:1.55;color:var(--muted)}
+.notification-item-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.notification-item-top small{font-size:10px;color:var(--muted)}
+.notification-item i{font-size:10px;font-style:normal;font-weight:800;color:var(--wine)}
+.notification-compose{display:grid;gap:10px;padding:14px;margin:14px 0;border:1px solid var(--line);border-radius:14px;background:var(--surface,rgba(118,27,53,.035))}
+.notification-compose h3{margin:0;font-family:'Playfair Display',serif;font-size:17px}
+.notification-compose .eyebrow{margin:0}
+.notification-role-list{display:grid;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
+.notification-role-list>b{font-size:12px}
+.notification-compose .check{display:flex;align-items:center;gap:9px}
+.notification-compose .check input{width:16px;height:16px;accent-color:var(--wine)}
+.dark .notification-item{background:#241c20}
+.dark .notification-item.unread{background:#39252d;border-color:#80515e}
+@media(max-width:520px){.notification-controls>*{flex:1}.notification-item{padding:13px}}
