@@ -9,7 +9,8 @@ All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 - Persist the audience and selected channels at publication time; edits do not resend or alter delivery settings.
 - Add RLS-protected notification and push-subscription tables, recipient-scoped announcement visibility, and server-side delivery jobs.
 - Extend the existing Service Worker with Web Push handling while preserving the rule that auth, Supabase API, storage, private routes, and personal data are never cached.
-- Push and email delivery require Supabase Edge Function secrets; no secrets are committed. Production database migration and secret configuration are pending validation.
+- The additive notification schema and RLS policies are applied to the production Supabase project; rollback-only audience and delivery-job tests passed.
+- The authenticated Edge Function is deployed. Push delivery awaits the private VAPID secret; email delivery awaits Resend credentials and a verified sender. No private credentials are committed.
 
 ## 2026-12-29 — Remove duplicate keyboard-focus selector
 
