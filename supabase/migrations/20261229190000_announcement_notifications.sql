@@ -181,7 +181,7 @@ begin
 
   return new;
 end;
-$$;
+$notify$;
 
 revoke all on function private.create_announcement_notifications() from public, anon, authenticated;
 
@@ -191,7 +191,7 @@ create trigger announcements_create_notifications
   for each row execute function private.create_announcement_notifications();
 
 -- Keep the inbox live without exposing any other table through Realtime.
-do $$
+do $realtime$
 begin
   if exists (select 1 from pg_publication where pubname = 'supabase_realtime')
      and not exists (
@@ -204,4 +204,4 @@ begin
     execute 'alter publication supabase_realtime add table public.notifications';
   end if;
 end;
-$$;
+$realtime$;
