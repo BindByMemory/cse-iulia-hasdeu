@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "cse-iulia-hasdeu-";
-const CACHE_VERSION = "v4";
+const CACHE_VERSION = "v5";
 const SHELL_CACHE = CACHE_PREFIX + "shell-" + CACHE_VERSION;
 const ASSET_CACHE = CACHE_PREFIX + "assets-" + CACHE_VERSION;
 const SHELL = ["/", "/manifest.webmanifest", "/butterfly-icon.svg?v=3"];
@@ -84,3 +84,40 @@ self.addEventListener("fetch", event => {
     })
   );
 });
+
+self.addEventListener("push", event => {
+  let payload = {};
+  try {
+    payload = event.data ? event.data.json() : {};
+  } catch {
+    payload = { body: event.data ? event.data.text() : "" };
+  }
+  const title = typeof payload.title === "string" && payload.title.trim()
+    ? payload.title.slice(0, 120)
+    : "CȘE Hub";
+  const body = typeof payload.body === "string" ? payload.body.slice(0, 220) : "Ai o notificare nouă.";
+  event.waitUntil(self.registration.showNotification(title, {
+    body,
+    icon: "/butterfly-icon.svg?v=3",
+    badge: "/butterfly-icon.svg?v=3",
+    tag: typeof payload.tag === "string" ? payload.tag.slice(0, 120) : undefined,
+    data: { url: "/?notifications=1" },
+    renotify: false
+  }));
+});
+
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  event.waitUntil((async () => {
+    const targetUrl = new URL(event.notification.data?.url || "/?notifications=1", self.location.origin).href;
+    const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const client of windows) {
+      if ("focus" in client) {
+        if ("navigate" in client) await client.navigate(targetUrl);
+        return client.focus();
+      }
+    }
+    return self.clients.openWindow(targetUrl);
+  })());
+});
+

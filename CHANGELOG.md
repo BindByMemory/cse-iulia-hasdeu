@@ -2,6 +2,16 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-29 — Announcement notifications and inbox
+
+- Add an in-app notification centre with unread counts, read state, and live updates for the signed-in member.
+- Add BEx-only audience selection and per-announcement push/email controls; email is off by default. Existing announcements are not retroactively delivered.
+- Persist the audience and selected channels at publication time; edits do not resend or alter delivery settings.
+- Add RLS-protected notification and push-subscription tables, recipient-scoped announcement visibility, and server-side delivery jobs.
+- Extend the existing Service Worker with Web Push handling while preserving the rule that auth, Supabase API, storage, private routes, and personal data are never cached.
+- The additive notification schema and RLS policies are applied to the production Supabase project; rollback-only audience and delivery-job tests passed.
+- The authenticated Edge Function is deployed. Push delivery awaits the private VAPID secret; email delivery awaits Resend credentials and a verified sender. No private credentials are committed.
+
 ## 2026-12-29 — Remove duplicate keyboard-focus selector
 
 - Remove a repeated `button:focus-visible` selector from the shared non-form focus rule; keep the same outline, offset, and coverage for buttons, links, button roles, and disclosure summaries.
