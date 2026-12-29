@@ -104,6 +104,28 @@ create policy announcements_active_members_read
     )
   );
 
+create or replace function private.prevent_announcement_delivery_changes()
+returns trigger
+language plpgsql
+set search_path = ''
+as $
+begin
+  if new.target_roles is distinct from old.target_roles
+     or new.notify_push is distinct from old.notify_push
+     or new.notify_email is distinct from old.notify_email then
+    raise exception 'Audience and delivery channels are fixed when an announcement is published.';
+  end if;
+  return new;
+end;
+$;
+
+revoke all on function private.prevent_announcement_delivery_changes() from public, anon, authenticated;
+
+drop trigger if exists announcements_delivery_options_immutable on public.announcements;
+create trigger announcements_delivery_options_immutable
+  before update on public.announcements
+  for each row execute function private.prevent_announcement_delivery_changes();
+
 create or replace function private.create_announcement_notifications()
 returns trigger
 language plpgsql
