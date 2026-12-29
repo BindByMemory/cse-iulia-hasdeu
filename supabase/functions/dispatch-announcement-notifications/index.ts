@@ -67,9 +67,8 @@ Deno.serve(async req => {
     .from("announcements")
     .select("id,title,body,created_by,notify_push,notify_email")
     .eq("id", announcementId)
-    .eq("created_by", userData.user.id)
     .maybeSingle();
-  if (announcementError || !announcement) return json({ error: "Announcement not found or not owned by caller." }, 404);
+  if (announcementError || !announcement) return json({ error: "Announcement not found." }, 404);
 
   if (!announcement.notify_push && !announcement.notify_email) {
     return json({ ok: true, message: "No external channels were selected." });
