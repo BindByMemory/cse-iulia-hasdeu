@@ -101,7 +101,7 @@ self.addEventListener("push", event => {
     icon: "/butterfly-icon.svg?v=3",
     badge: "/butterfly-icon.svg?v=3",
     tag: typeof payload.tag === "string" ? payload.tag.slice(0, 120) : undefined,
-    data: { url: "/" },
+    data: { url: "/?notifications=1" },
     renotify: false
   }));
 });
@@ -109,11 +109,15 @@ self.addEventListener("push", event => {
 self.addEventListener("notificationclick", event => {
   event.notification.close();
   event.waitUntil((async () => {
+    const targetUrl = new URL(event.notification.data?.url || "/?notifications=1", self.location.origin).href;
     const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
     for (const client of windows) {
-      if ("focus" in client) return client.focus();
+      if ("focus" in client) {
+        if ("navigate" in client) await client.navigate(targetUrl);
+        return client.focus();
+      }
     }
-    return self.clients.openWindow("/");
+    return self.clients.openWindow(targetUrl);
   })());
 });
 
