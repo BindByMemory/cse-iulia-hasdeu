@@ -180,7 +180,7 @@ Deno.serve(async req => {
       }
       const response = await fetch("https://api.resend.com/emails", {
         method: "POST",
-        headers: { Authorization: "Bearer " + resendKey, "Content-Type": "application/json" },
+        headers: { Authorization: "Bearer " + resendKey, "Content-Type": "application/json", "Idempotency-Key": "cse-notification-" + job.id },
         body: JSON.stringify({
           from: emailFrom,
           to: [recipientEmail],
@@ -207,5 +207,6 @@ Deno.serve(async req => {
     }
   }
 
-  return json({ ok: missing.length === 0, summary, pending_configuration: missing }, missing.length ? 503 : 200);
+  const responseStatus = missing.length ? 503 : summary.failed ? 502 : 200;
+  return json({ ok: responseStatus === 200, summary, pending_configuration: missing }, responseStatus);
 });
