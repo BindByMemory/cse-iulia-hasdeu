@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "cse-iulia-hasdeu-";
-const CACHE_VERSION = "v4";
+const CACHE_VERSION = "v5";
 const SHELL_CACHE = CACHE_PREFIX + "shell-" + CACHE_VERSION;
 const ASSET_CACHE = CACHE_PREFIX + "assets-" + CACHE_VERSION;
 const SHELL = ["/", "/manifest.webmanifest", "/butterfly-icon.svg?v=3"];
