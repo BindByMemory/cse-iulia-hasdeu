@@ -131,7 +131,7 @@ returns trigger
 language plpgsql
 security definer
 set search_path = ''
-as $$
+as $notify$
 declare
   actor_role text;
   all_roles text[] := array['bex','representative','delegate','department_director','cmeb_mandated']::text[];
