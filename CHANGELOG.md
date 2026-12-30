@@ -2,6 +2,11 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-30 — Improve muted-text contrast in light theme
+
+- Darken the shared muted text token from `#82777b` to `#74686c` in the light theme, improving contrast against the cream and paper surfaces while preserving the wine/cream palette.
+- Keep the existing dark-theme muted token unchanged; no layout, content, roles, authentication, attendance, QR, database, RLS, private-profile, service-worker, or butterfly-artwork changes.
+
 ## 2026-12-29 — Announcement notifications and inbox
 
 - Add an in-app notification centre with unread counts, read state, and live updates for the signed-in member.
