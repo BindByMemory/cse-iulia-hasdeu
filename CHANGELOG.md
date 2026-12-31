@@ -2,6 +2,13 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2026-12-31 — Actionable notification delivery feedback
+
+- Show push and email delivery counts after an announcement dispatch or manual retry, including skipped and failed deliveries.
+- When the authenticated dispatch function reports missing configuration, surface the exact required Supabase secret names without exposing secret values.
+- Keep announcement publication, recipient selection, authentication, RLS, delivery-job state, and service-worker behavior unchanged.
+- Reversible UI-only change; no database migration or secret modification.
+
 ## 2026-12-29 — Announcement notifications and inbox
 
 - Add an in-app notification centre with unread counts, read state, and live updates for the signed-in member.
