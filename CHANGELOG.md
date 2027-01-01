@@ -2,6 +2,12 @@
 
 All notable changes to the CȘE · Iulia Hașdeu app are recorded here.
 
+## 2027-01-01 — Prevent duplicate notification delivery retries
+
+- Disable the announcement retry control while its authenticated dispatch request is in flight and show an explicit progress label.
+- Guard the retry handler against a second invocation for the same announcement and restore the control after success or failure.
+- Preserve the existing BEx authorization, delivery jobs, retry semantics, role targeting, RLS, service worker, and notification content. Reversible UI-only change; no database or secret changes.
+
 ## 2026-12-31 — Actionable notification delivery feedback
 
 - Show push and email delivery counts after an announcement dispatch or manual retry, including skipped and failed deliveries.
